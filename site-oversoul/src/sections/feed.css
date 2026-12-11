@@ -1,0 +1,7 @@
+/* 03 Feed: 6 × 2 quadrados, 4 px de vão */
+.feed { padding: 0 var(--gut) clamp(84px, 9vw, 140px); }
+.feed__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.feed__grid a { display: block; aspect-ratio: 1; overflow: hidden; background: var(--soft); }
+.feed__grid img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease-out); }
+.feed__grid a:hover img { transform: scale(1.045); }
+@media (max-width: 760px) { .feed__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

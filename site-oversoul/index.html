@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OverSoul · Mais que uma roupa, uma mensagem</title>
+  <meta name="description" content="Camisas cristãs com artes inspiradas no Espírito Santo. Cada peça leva uma mensagem, para quem veste e para quem lê. Peça pelo WhatsApp." />
+  <meta name="theme-color" content="#e8dfcb" />
+  <meta property="og:title" content="OverSoul · Mais que uma roupa, uma mensagem" />
+  <meta property="og:description" content="Camisas cristãs com artes inspiradas no Espírito Santo. Peça pelo WhatsApp." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="font" type="font/woff2" href="/src/fonts/general-sans-400.woff2" crossorigin />
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var troca = false;
+      try { troca = !!sessionStorage.getItem('oversoul:troca'); } catch (e) {}
+      if (troca) d.classList.add('is-troca');
+      if (!reduced) d.classList.add('js-motion', 'is-booting');
+      if (!troca && !location.hash && !reduced) d.classList.add('is-loading');
+      setTimeout(function () { if (!window.__booted) d.classList.remove('js-motion', 'is-booting', 'is-loading'); }, 5000);
+      var l = document.createElement('link');
+      l.rel = 'preload'; l.as = 'image'; l.type = 'image/webp';
+      l.href = innerWidth <= 760 ? '/img/hero/corpo-m.webp' : '/img/hero/corpo.webp';
+      l.setAttribute('fetchpriority', 'high');
+      document.head.appendChild(l);
+    })();
+  </script>
+  <style>
+    .loader { display: none; }
+    .is-loading .loader { position: fixed; inset: 0; z-index: 90; display: block; background: #e8dfcb; }
+    .is-loading body { overflow: hidden; }
+    .is-loading .brand { opacity: 0; }
+    html.js-motion { background: #e8dfcb; }
+    .is-booting *, .is-booting *::before, .is-booting *::after { transition: none !important; }
+    .js-motion:not(.motion-ready) body > :not(.loader) { visibility: hidden; }
+    html.is-troca::after { content: ''; position: fixed; inset: 0; z-index: 300; background: #e8dfcb; }
+  </style>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <div class="loader" aria-hidden="true"></div>
+
+  <header class="nav">
+    <nav class="nav__links" aria-label="Seções">
+      <a class="nav__a is-on" href="#topo">Início</a>
+      <a class="nav__a" href="#catalogo">Catálogo</a>
+      <a class="nav__a" href="#contato">Contato</a>
+    </nav>
+    <a class="brand" href="#topo" aria-label="OverSoul, início"><span class="brand__in logo">OverSoul</span></a>
+    <div class="nav__icons">
+      <button class="nav__i" type="button" data-panel="busca" aria-label="Buscar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3" /><path d="m15.4 15.4 4.6 4.6" /></svg></button>
+      <button class="nav__i nav__bag" type="button" data-panel="sacola" aria-label="Sacola, 0 peças" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5h14l-1 12H6l-1-12Z" /><path d="M8.8 8.5V7a3.2 3.2 0 0 1 6.4 0v1.5" /></svg><b class="nav__count">0</b></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="topo" aria-label="OverSoul: mais que uma roupa, uma mensagem">
+      <figure class="hero__f hero__f--1">
+        <picture>
+          <source media="(max-width: 760px)" srcset="/img/hero/corpo-m.webp" width="900" height="1800" />
+          <img src="/img/hero/corpo.webp" alt="Camisa Jesus Vive preta, vista de costas, com a arte inteira" width="1080" height="1350" fetchpriority="high" decoding="async" />
+        </picture>
+      </figure>
+      <figure class="hero__f hero__f--2">
+        <img src="/img/hero/perto.webp" alt="Camisa Venceu a Morte preta, de perto, vista de costas" width="740" height="925" decoding="async" />
+      </figure>
+      <a class="hero__buy" href="#catalogo"><span class="pill__t" data-t="Comprar">Comprar</span></a>
+    </section>
+
+    <section class="cat" id="catalogo" aria-labelledby="cat-t">
+      <div class="cat__head">
+        <h2 class="cat__t" id="cat-t" data-lines>Catálogo</h2>
+        <p class="cat__n dim" data-lines>Oversize · 12 camisas</p>
+      </div>
+      <!-- grade:inicio (gerado por scripts/paginas.mjs a partir de src/data/pecas.js; não editar à mão) -->
+      <ul class="grade">
+        <li class="card" data-slug="viver-e-cristo-verde">
+          <div class="card__media">
+            <a class="card__fig" href="/peca/viver-e-cristo-verde/" data-troca aria-label="Viver é Cristo, verde, R$ 89,90">
+              <img class="card__img card__img--1" src="/img/grade/viver-e-cristo-verde-modelo.webp" alt="Camisa Viver é Cristo verde, costas" width="720" height="900" loading="lazy" decoding="async" />
+              <img class="card__img card__img--2" src="/img/grade/viver-e-cristo-verde-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" />
+            </a>
+            <div class="card__quick"><span class="dim">Adicionar</span><span class="card__sizes"><button type="button" data-add="viver-e-cristo-verde" data-size="P">P</button><button type="button" data-add="viver-e-cristo-verde" data-size="M">M</button><button type="button" data-add="viver-e-cristo-verde" data-size="G">G</button><button type="button" data-add="viver-e-cristo-verde" data-size="GG">GG</button><button type="button" data-add="viver-e-cristo-verde" data-size="G1">G1</button></span></div>
+          </div>
+          <a class="card__cap" href="/peca/viver-e-cristo-verde/" data-troca tabindex="-1">
+            <span class="card__name">Viver é Cristo</span>
+            <span class="card__price dim">Verde · R$ 89,90</span>
+          </a>
+        </li>
+        <li class="card" data-slug="is-the-same-preta">
+          <div class="card__media">
+            <a class="card__fig" href="/peca/is-the-same-preta/" data-troca aria-label="Is The Same, preta, R$ 89,90">
+              <img class="card__img card__img--1" src="/img/grade/is-the-same-preta-modelo.webp" alt="Camisa Is The Same preta, costas" width="720" height="900" loading="lazy" decoding="async" />
+              <img class="card__img card__img--2" src="/img/grade/is-the-same-preta-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" />
+            </a>
+            <div class="card__quick"><span class="dim">Adicionar</span><span class="card__sizes"><button type="button" data-add="is-the-same-preta" data-size="P">P</button><button type="button" data-add="is-the-same-preta" data-size="M">M</button><button type="button" data-add="is-the-same-preta" data-size="G">G</button><button type="button" data-add="is-the-same-preta" data-size="GG">GG</button><button type="button" data-add="is-the-same-preta" data-size="G1">G1</button></span></div>
+          </div>
+          <a class="card__cap" href="/peca/is-the-same-preta/" data-troca tabindex="-1">
+            <span class="card__name">Is The Same</span>
+            <span class="card__price dim">Preta · R$ 89,90</span>
+          </a>
+        </li>
+        <li class="card" data-slug="is-the-same-branca">
+          <div class="card__media">
+            <a class="card__fig" href="/peca/is-the-same-branca/" data-troca aria-label="Is The Same, branca, R$ 89,90">
+              <img class="card__img card__img--1" src="/img/grade/is-the-same-branca-modelo.webp" alt="Camisa Is The Same branca, costas" width="720" height="900" loading="lazy" decoding="async" />
+              <img class="card__img card__img--2" src="/img/grade/is-the-same-branca-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" />
+            </a>
+            <div class="card__quick"><span class="dim">Adicionar</span><span class="card__sizes"><button type="button" data-add="is-the-same-branca" data-size="P">P</button><button type="button" data-add="is-the-same-branca" data-size="M">M</button><button type="button" data-add="is-the-same-branca" data-size="G">G</button><button type="button" data-add="is-the-same-branca" data-size="GG">GG</button><button type="button" data-add="is-the-same-branca" data-size="G1">G1</button></span></div>
+          </div>
+          <a class="card__cap" href="/peca/is-the-same-branca/" data-troca tabindex="-1">
+            <span class="card__name">Is The Same</span>
+            <span class="card__price dim">Branca · R$ 89,90</span>
+          </a>
+        </li>
+        <li class="card" data-slug="jesus-vive-preta">
+          <div class="card__media">
+            <a class="card__fig" href="/peca/jesus-vive-preta/" data-troca aria-label="Jesus Vive, preta, R$ 89,90">
+              <img class="card__img card__img--1" src="/img/grade/jesus-vive-preta-modelo.webp" alt="Camisa Jesus Vive preta, costas" width="720" height="900" loading="lazy" decoding="async" />
+              <img class="card__img card__img--2" src="/img/grade/jesus-vive-preta-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" />
+            </a>
+            <div class="card__quick"><span class="dim">Adicionar</span><span class="card__sizes"><button type="button" data-add="jesus-vive-preta" data-size="P">P</button><button type="button" data-add="jesus-vive-preta" data-size="M">M</button><button type="button" data-add="jesus-vive-preta" data-size="G">G</button><button type="button" data-add="jesus-vive-preta" data-size="GG">GG</button><button type="button" data-add="jesus-vive-preta" data-size="G1">G1</button></span></div>
+          </div>
+          <a class="card__cap" href="/peca/jesus-vive-preta/" data-troca tabindex="-1">
+            <span class="card__name">Jesus Vive</span>
+            <span class="card__price dim">Preta · R$ 89,90</span>
+          </a>
+        </li>
+        <li class="card" data-slug="venceu-a-morte-preta">
+          <div class="card__media">
+            <a class="card__fig" href="/peca/venceu-a-morte-preta/" data-troca aria-label="Venceu a Morte, preta, R$ 89,90">
+              <img class="card__img card__img--1" src="/img/grade/venceu-a-morte-preta-modelo.webp" alt="Camisa Venceu a Morte preta, costas" width="720" height="900" loading="lazy" decoding="async" />
+              <img class="card__img card__img--2" src="/img/grade/venceu-a-morte-preta-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" />
+            </a>
+            <div class="card__quick"><span class="dim">Adicionar</span><span class="card__sizes"><button type="button" data-add="venceu-a-morte-preta" data-size="P">P</button><button type="button" data-add="venceu-a-morte-preta" data-size="M">M</button><button type="button" data-add="venceu-a-morte-preta" data-size="G">G</button><button type="button" data-add="venceu-a-morte-preta" data-size="GG">GG</button><button type="button" data-add="venceu-a-morte-preta" data-size="G1">G1</button></span></div>
+          </div>
+          <a class="card__cap" href="/peca/venceu-a-morte-preta/" data-troca tabindex="-1">
+            <span class="card__name">Venceu a Morte</span>
+            <span class="card__price dim">Preta · R$ 89,90</span>
+          </a>
+        </li>
+        <li class="card" data-slug="jesus-esta-voltando-preta">
+          <div class="card__media">
+            <a class="card__fig" href="/peca/jesus-esta-voltando-preta/" data-troca aria-label="Jesus está voltando, preta, R$ 89,90">
+              <img class="card__img card__img--1" src="/img/grade/jesus-esta-voltando-preta-modelo.webp" alt="Camisa Jesus está voltando preta, costas" width="720" height="900" loading="lazy" decoding="async" />
+              <img class="card__img card__img--2" src="/img/grade/jesus-esta-voltando-preta-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" />
+            </a>
+            <div class="card__quick"><span class="dim">Adicionar</span><span class="card__sizes"><button type="button" data-add="jesus-esta-voltando-preta" data-size="P">P</button><button type="button" data-add="jesus-esta-voltando-preta" data-size="M">M</button><button type="button" data-add="jesus-esta-voltando-preta" data-size="G">G</button><button type="button" data-add="jesus-esta-voltando-preta" data-size="GG">GG</button><button type="button" data-add="jesus-esta-voltando-preta" data-size="G1">G1</button></span></div>
+          </div>
+          <a class="card__cap" href="/peca/jesus-esta-voltando-preta/" data-troca tabindex="-1">
+            <span class="card__name">Jesus está voltando</span>
+            <span class="card__price dim">Preta · R$ 89,90</span>
+          </a>
+        </li>
+        <li class="card" data-slug="cristo-em-mim-azul">
+          <div class="card__media">
+            <a class="card__fig" href="/peca/cristo-em-mim-azul/" data-troca aria-label="Cristo em mim, azul, R$ 89,90">
+              <img class="card__img card__img--1" src="/img/grade/cristo-em-mim-azul-modelo.webp" alt="Camisa Cristo em mim azul, costas" width="720" height="900" loading="lazy" decoding="async" />
+              <img class="card__img card__img--2" src="/img/grade/cristo-em-mim-azul-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" />
+            </a>
+            <div class="card__quick"><span class="dim">Adicionar</span><span class="card__sizes"><button type="button" data-add="cristo-em-mim-azul" data-size="P">P</button><button type="button" data-add="cristo-em-mim-azul" data-size="M">M</button><button type="button" data-add="cristo-em-mim-azul" data-size="G">G</button><button type="button" data-add="cristo-em-mim-azul" data-size="GG">GG</button><button type="button" data-add="cristo-em-mim-azul" data-size="G1">G1</button></span></div>
+          </div>
+          <a class="card__cap" href="/peca/cristo-em-mim-azul/" data-troca tabindex="-1">
+            <span class="card__name">Cristo em mim</span>
+            <span class="card__price dim">Azul · R$ 89,90</span>
+          </a>
+        </li>
+        <li class="card" data-slug="frutos-do-espirito-preta">
+          <div class="card__media">
+            <a class="card__fig" href="/peca/frutos-do-espirito-preta/" data-troca aria-label="Frutos do Espírito, preta, R$ 89,90">
+              <img class="card__img card__img--1" src="/img/grade/frutos-do-espirito-preta-modelo.webp" alt="Camisa Frutos do Espírito preta, costas" width="720" height="900" loading="lazy" decoding="async" />
+              <img class="card__img card__img--2" src="/img/grade/frutos-do-espirito-preta-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" />
+            </a>
+            <div class="card__quick"><span class="dim">Adicionar</span><span class="card__sizes"><button type="button" data-add="frutos-do-espirito-preta" data-size="P">P</button><button type="button" data-add="frutos-do-espirito-preta" data-size="M">M</button><button type="button" data-add="frutos-do-espirito-preta" data-size="G">G</button><button type="button" data-add="frutos-do-espirito-preta" data-size="GG">GG</button><button type="button" data-add="frutos-do-espirito-preta" data-size="G1">G1</button></span></div>
+          </div>
+          <a class="card__cap" href="/peca/frutos-do-espirito-preta/" data-troca tabindex="-1">
+            <span class="card__name">Frutos do Espírito</span>
+            <span class="card__price dim">Preta · R$ 89,90</span>
+          </a>
+        </li>
+        <li class="card" data-slug="jesus-cristo-branca">
+          <div class="card__media">
+            <a class="card__fig" href="/peca/jesus-cristo-branca/" data-troca aria-label="Jesus Cristo, branca, R$ 89,90">
+              <img class="card__img card__img--1" src="/img/grade/jesus-cristo-branca-modelo.webp" alt="Camisa Jesus Cristo branca, costas" width="720" height="900" loading="lazy" decoding="async" />
+              <img class="card__img card__img--2" src="/img/grade/jesus-cristo-branca-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" />
+            </a>
+            <div class="card__quick"><span class="dim">Adicionar</span><span class="card__sizes"><button type="button" data-add="jesus-cristo-branca" data-size="P">P</button><button type="button" data-add="jesus-cristo-branca" data-size="M">M</button><button type="button" data-add="jesus-cristo-branca" data-size="G">G</button><button type="button" data-add="jesus-cristo-branca" data-size="GG">GG</button><button type="button" data-add="jesus-cristo-branca" data-size="G1">G1</button></span></div>
+          </div>
+          <a class="card__cap" href="/peca/jesus-cristo-branca/" data-troca tabindex="-1">
+            <span class="card__name">Jesus Cristo</span>
+            <span class="card__price dim">Branca · R$ 89,90</span>
+          </a>
+        </li>
+        <li class="card" data-slug="jesus-cristo-verde">
+          <div class="card__media">
+            <a class="card__fig" href="/peca/jesus-cristo-verde/" data-troca aria-label="Jesus Cristo, verde, R$ 89,90">
+              <img class="card__img card__img--1" src="/img/grade/jesus-cristo-verde-modelo.webp" alt="Camisa Jesus Cristo verde, costas" width="720" height="900" loading="lazy" decoding="async" />
+              <img class="card__img card__img--2" src="/img/grade/jesus-cristo-verde-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" />
+            </a>
+            <div class="card__quick"><span class="dim">Adicionar</span><span class="card__sizes"><button type="button" data-add="jesus-cristo-verde" data-size="P">P</button><button type="button" data-add="jesus-cristo-verde" data-size="M">M</button><button type="button" data-add="jesus-cristo-verde" data-size="G">G</button><button type="button" data-add="jesus-cristo-verde" data-size="GG">GG</button><button type="button" data-add="jesus-cristo-verde" data-size="G1">G1</button></span></div>
+          </div>
+          <a class="card__cap" href="/peca/jesus-cristo-verde/" data-troca tabindex="-1">
+            <span class="card__name">Jesus Cristo</span>
+            <span class="card__price dim">Verde · R$ 89,90</span>
+          </a>
+        </li>
+        <li class="card" data-slug="evangelho-branca">
+          <div class="card__media">
+            <a class="card__fig" href="/peca/evangelho-branca/" data-troca aria-label="Evangelho, branca, R$ 89,90">
+              <img class="card__img card__img--1" src="/img/grade/evangelho-branca-modelo.webp" alt="Camisa Evangelho branca, costas" width="720" height="900" loading="lazy" decoding="async" />
+              <img class="card__img card__img--2" src="/img/grade/evangelho-branca-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" />
+            </a>
+            <div class="card__quick"><span class="dim">Adicionar</span><span class="card__sizes"><button type="button" data-add="evangelho-branca" data-size="P">P</button><button type="button" data-add="evangelho-branca" data-size="M">M</button><button type="button" data-add="evangelho-branca" data-size="G">G</button><button type="button" data-add="evangelho-branca" data-size="GG">GG</button><button type="button" data-add="evangelho-branca" data-size="G1">G1</button></span></div>
+          </div>
+          <a class="card__cap" href="/peca/evangelho-branca/" data-troca tabindex="-1">
+            <span class="card__name">Evangelho</span>
+            <span class="card__price dim">Branca · R$ 89,90</span>
+          </a>
+        </li>
+        <li class="card" data-slug="faith-branca">
+          <div class="card__media">
+            <a class="card__fig" href="/peca/faith-branca/" data-troca aria-label="Faith, branca, R$ 89,90">
+              <img class="card__img card__img--1" src="/img/grade/faith-branca-modelo.webp" alt="Camisa Faith branca, costas" width="720" height="900" loading="lazy" decoding="async" />
+              <img class="card__img card__img--2" src="/img/grade/faith-branca-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" />
+            </a>
+            <div class="card__quick"><span class="dim">Adicionar</span><span class="card__sizes"><button type="button" data-add="faith-branca" data-size="P">P</button><button type="button" data-add="faith-branca" data-size="M">M</button><button type="button" data-add="faith-branca" data-size="G">G</button><button type="button" data-add="faith-branca" data-size="GG">GG</button><button type="button" data-add="faith-branca" data-size="G1">G1</button></span></div>
+          </div>
+          <a class="card__cap" href="/peca/faith-branca/" data-troca tabindex="-1">
+            <span class="card__name">Faith</span>
+            <span class="card__price dim">Branca · R$ 89,90</span>
+          </a>
+        </li>
+      </ul>
+      <!-- grade:fim -->
+    </section>
+
+    <section class="feed" id="feed" aria-labelledby="feed-t">
+      <div class="feed__head">
+        <h2 class="feed__t" id="feed-t" data-lines>No Instagram</h2>
+        <a class="feed__follow ul is-line" href="https://www.instagram.com/" target="_blank" rel="noopener">Seguir no Instagram</a>
+      </div>
+      <ul class="feed__grid">
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><img src="/img/feed/feed-01.webp" alt="Camisa Jesus Vive preta, costas" width="640" height="640" loading="lazy" decoding="async" /></a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><img src="/img/feed/feed-02.webp" alt="Camisa Viver é Cristo verde, frente" width="640" height="640" loading="lazy" decoding="async" /></a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><img src="/img/feed/feed-03.webp" alt="Camisa Evangelho branca, costas" width="640" height="640" loading="lazy" decoding="async" /></a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><img src="/img/feed/feed-04.webp" alt="Camisa Frutos do Espírito preta, costas" width="640" height="640" loading="lazy" decoding="async" /></a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><img src="/img/feed/feed-05.webp" alt="Camisa Cristo em mim azul, frente" width="640" height="640" loading="lazy" decoding="async" /></a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><img src="/img/feed/feed-06.webp" alt="Camisa Is The Same branca, costas" width="640" height="640" loading="lazy" decoding="async" /></a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><img src="/img/feed/feed-07.webp" alt="Camisa Faith branca, frente" width="640" height="640" loading="lazy" decoding="async" /></a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><img src="/img/feed/feed-08.webp" alt="Camisa Jesus está voltando preta, costas" width="640" height="640" loading="lazy" decoding="async" /></a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><img src="/img/feed/feed-09.webp" alt="Camisa Jesus Cristo verde, costas" width="640" height="640" loading="lazy" decoding="async" /></a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><img src="/img/feed/feed-10.webp" alt="Camisa Venceu a Morte preta, frente" width="640" height="640" loading="lazy" decoding="async" /></a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><img src="/img/feed/feed-11.webp" alt="Camisa Cristo em mim azul, costas" width="640" height="640" loading="lazy" decoding="async" /></a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><img src="/img/feed/feed-12.webp" alt="Camisa Is The Same preta, costas" width="640" height="640" loading="lazy" decoding="async" /></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot" id="contato">
+    <div class="foot__top">
+      <p class="foot__say" data-lines>Dúvida de tamanho ou de pedido?<br />Fala com a gente.</p>
+      <dl class="foot__contact">
+        <div><dt class="dim">WhatsApp</dt><dd><a class="ul" href="https://wa.me/5521998959167" target="_blank" rel="noopener">Abrir conversa</a></dd></div>
+        <div><dt class="dim">Pedidos</dt><dd>Pelo WhatsApp, com pagamento combinado na conversa</dd></div>
+        <div><dt class="dim">Produção</dt><dd>Sob demanda, cerca de 15 dias até o envio</dd></div>
+        <div><dt class="dim">Origem</dt><dd>Feita no Rio de Janeiro</dd></div>
+      </dl>
+    </div>
+    <div class="foot__row">
+      <p>OverSoul © 2026 · Mais que uma roupa, uma mensagem.</p>
+      <p class="foot__help">
+        <button class="ul" type="button" data-panel="ajuda" data-ajuda="pedido">Como pedir</button>
+        <button class="ul" type="button" data-panel="ajuda" data-ajuda="prazo">Prazo</button>
+        <button class="ul" type="button" data-panel="ajuda" data-ajuda="cuidados">Cuidados</button>
+        <button class="ul" type="button" data-panel="ajuda" data-ajuda="medidas">Tabela de medidas</button>
+      </p>
+      <p class="foot__social">
+        <a class="ul" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        <a class="ul" href="https://wa.me/5521998959167" target="_blank" rel="noopener">WhatsApp</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- paineis:inicio (gerado por scripts/paginas.mjs; não editar à mão) -->
+  <aside class="panel panel--sacola" data-name="sacola" aria-label="Sacola" aria-hidden="true">
+    <p class="panel__head"><span>Sacola</span><span class="bag__n dim">0 peças</span></p>
+    <ul class="bag__list"><li class="bag__empty dim">Sua sacola está vazia.</li></ul>
+    <p class="bag__total"><span>Total</span><span class="bag__sum">R$ 0</span></p>
+    <a class="bag__go btn" href="https://wa.me/5521998959167" target="_blank" rel="noopener"><span class="pill__t" data-t="Finalizar pelo WhatsApp">Finalizar pelo WhatsApp</span></a>
+  </aside>
+  <aside class="panel panel--busca" data-name="busca" aria-label="Buscar" aria-hidden="true">
+    <label class="busca__field"><span class="sr-only">Buscar camisa</span><input class="busca__in" type="search" placeholder="Buscar camisa" autocomplete="off" /></label>
+    <ul class="busca__list">
+      <li data-q="viver e cristo verde camisa filipenses 1:21"><a href="/peca/viver-e-cristo-verde/" data-troca><img src="/img/grade/viver-e-cristo-verde-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" /><span>Viver é Cristo <span class="dim">· verde</span></span><span class="dim">R$ 89,90</span></a></li>
+      <li data-q="is the same preta camisa hebreus 13:8"><a href="/peca/is-the-same-preta/" data-troca><img src="/img/grade/is-the-same-preta-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" /><span>Is The Same <span class="dim">· preta</span></span><span class="dim">R$ 89,90</span></a></li>
+      <li data-q="is the same branca camisa hebreus 13:8"><a href="/peca/is-the-same-branca/" data-troca><img src="/img/grade/is-the-same-branca-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" /><span>Is The Same <span class="dim">· branca</span></span><span class="dim">R$ 89,90</span></a></li>
+      <li data-q="jesus vive preta camisa "><a href="/peca/jesus-vive-preta/" data-troca><img src="/img/grade/jesus-vive-preta-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" /><span>Jesus Vive <span class="dim">· preta</span></span><span class="dim">R$ 89,90</span></a></li>
+      <li data-q="venceu a morte preta camisa "><a href="/peca/venceu-a-morte-preta/" data-troca><img src="/img/grade/venceu-a-morte-preta-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" /><span>Venceu a Morte <span class="dim">· preta</span></span><span class="dim">R$ 89,90</span></a></li>
+      <li data-q="jesus esta voltando preta camisa "><a href="/peca/jesus-esta-voltando-preta/" data-troca><img src="/img/grade/jesus-esta-voltando-preta-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" /><span>Jesus está voltando <span class="dim">· preta</span></span><span class="dim">R$ 89,90</span></a></li>
+      <li data-q="cristo em mim azul camisa galatas 2:20"><a href="/peca/cristo-em-mim-azul/" data-troca><img src="/img/grade/cristo-em-mim-azul-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" /><span>Cristo em mim <span class="dim">· azul</span></span><span class="dim">R$ 89,90</span></a></li>
+      <li data-q="frutos do espirito preta camisa galatas 5:22-23"><a href="/peca/frutos-do-espirito-preta/" data-troca><img src="/img/grade/frutos-do-espirito-preta-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" /><span>Frutos do Espírito <span class="dim">· preta</span></span><span class="dim">R$ 89,90</span></a></li>
+      <li data-q="jesus cristo branca camisa "><a href="/peca/jesus-cristo-branca/" data-troca><img src="/img/grade/jesus-cristo-branca-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" /><span>Jesus Cristo <span class="dim">· branca</span></span><span class="dim">R$ 89,90</span></a></li>
+      <li data-q="jesus cristo verde camisa "><a href="/peca/jesus-cristo-verde/" data-troca><img src="/img/grade/jesus-cristo-verde-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" /><span>Jesus Cristo <span class="dim">· verde</span></span><span class="dim">R$ 89,90</span></a></li>
+      <li data-q="evangelho branca camisa romanos 1:16"><a href="/peca/evangelho-branca/" data-troca><img src="/img/grade/evangelho-branca-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" /><span>Evangelho <span class="dim">· branca</span></span><span class="dim">R$ 89,90</span></a></li>
+      <li data-q="faith branca camisa "><a href="/peca/faith-branca/" data-troca><img src="/img/grade/faith-branca-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" /><span>Faith <span class="dim">· branca</span></span><span class="dim">R$ 89,90</span></a></li>
+    </ul>
+    <p class="busca__none dim" hidden>Nenhuma camisa com esse nome.</p>
+  </aside>
+  <aside class="panel panel--ajuda" data-name="ajuda" aria-label="Ajuda" aria-hidden="true">
+    <section id="ajuda-pedido"><h3>Como pedir</h3><p class="dim">Escolha a camisa e o tamanho e ponha na sacola. Em “Finalizar pelo WhatsApp” a mensagem já abre pronta com o pedido: é só enviar. A gente confirma e combina com você o pagamento e a entrega.</p></section>
+    <section id="ajuda-prazo"><h3>Prazo</h3><p class="dim">As camisas são feitas sob demanda: depois do pedido, a camisa e a estampa são produzidas e a arte é prensada na peça. São cerca de 15 dias do pedido até o envio. O tempo de entrega depende da sua cidade e a gente informa no WhatsApp.</p></section>
+    <section id="ajuda-cuidados"><h3>Cuidados</h3><p class="dim">Lave do avesso, com água fria e sabão neutro. Evite alvejante e secadora, seque à sombra e não passe o ferro em cima da estampa.</p></section>
+    <section id="ajuda-medidas"><h3>Tabela de medidas</h3><p class="dim">Em centímetros, com a camisa esticada na mesa: largura de uma axila à outra, comprimento do ombro à barra. As medidas podem variar 2 cm para mais ou para menos.</p>
+      <table><caption>Oversize americana</caption><thead><tr><th></th><th>P</th><th>M</th><th>G</th><th>GG</th><th>G1</th></tr></thead><tbody><tr><th>Largura</th><td>49</td><td>52</td><td>55</td><td>58</td><td>61</td></tr><tr><th>Comprimento</th><td>68</td><td>70</td><td>72</td><td>74</td><td>77</td></tr><tr><th>Mangas</th><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr></tbody></table>
+    </section>
+  </aside>
+  <p class="toast" role="status" aria-live="polite"></p>
+  <!-- paineis:fim -->
+</body>
+</html>

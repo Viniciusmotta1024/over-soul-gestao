@@ -1,0 +1,26 @@
+/* General Sans (Fontshare, ITF Free Font License), hospedada em src/fonts */
+@font-face { font-family: 'General Sans'; src: url('../fonts/general-sans-300.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('../fonts/general-sans-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('../fonts/general-sans-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+
+:root {
+  /* OverSoul: o bege é o fundo das fotos das camisas (#E8DFCB exato), então a página, os painéis e os quadrados da
+     troca são dessa cor e as fotos emendam sem borda. Texto e fios nos marrons da marca. */
+  --bg: #e8dfcb;      /* página, painéis, barra da nav, quadrados da troca, fundo das fotos */
+  --bg-rgb: 232 223 203;
+  --fg: #2b1f16;      /* texto, ícones, botão cheio */
+  --fg-rgb: 43 31 22;
+  --dim: #6e5e4f;     /* secundário (contraste 4,7:1 sobre o bege) */
+  --rule: #d3c5a9;    /* fios */
+  --soft: #e0d5bd;    /* fotos do feed carregando */
+  --wall: #e8dfcb;    /* fundo do hero antes das fotos (o mesmo bege delas) */
+  --on-hero: #2b1f16; /* nav sobre o hero: escura, porque as fotos são claras */
+  --glass: rgba(43, 31, 22, 0.55);
+
+  --font: 'General Sans', 'Helvetica Neue', Arial, sans-serif;
+  --gut: clamp(16px, 2.6vw, 40px);
+  --col-gap: clamp(10px, 1.5vw, 24px);
+  --nav-h: clamp(60px, 5.4vw, 78px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.32, 0, 0.67, 0);
+}
