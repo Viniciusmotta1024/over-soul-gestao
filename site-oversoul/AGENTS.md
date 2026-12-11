@@ -15,7 +15,11 @@ a estrutura, o motion e as regras de qualidade. O que mudou para a OverSoul:
   gere as camisas ou as fotos com IA: a arte e as fotos têm que ser as originais.
 - **Coleções**: `colecao` em cada camisa da `LISTA` (`src/data/pecas.js`) aparece no alto da página da camisa e na
   busca. A ordem da `LISTA` é a do catálogo: as coleções com foto de modelo primeiro, uma linha de quatro.
-- **Nav**: escura sobre o hero (as fotos são claras). Sem o botão de conta: login não faz parte do site.
+- **Capa**: duas fotos com modelo da mesma camisa (`HERO` em `scripts/imagens.py`, hoje Jesus está voltando, da
+  Carta Viva), gravadas inteiras e quadradas porque o CSS as cobre presas pelo topo; no celular, a da esquerda numa
+  fatia 1:2 do meio (`corpo-m`).
+- **Nav**: branca sobre o hero, como no modelo, com uma sombra suave no alto (`.hero::after`) que chega junto com ela
+  no fim da abertura; escura na abertura e na barra depois do scroll. Sem o botão de conta: login não faz parte do site.
 - **Peças**: cada cor de uma estampa é uma peça (`is-the-same-preta`, `is-the-same-branca`), com `nome` e `cor`
   separados e `ref` (versículo) opcional. Tamanhos P, M, G, GG e G1. Preço R$ 89,90.
 - **Pedido**: a sacola manda o pedido para o WhatsApp `WHATSAPP` (`src/data/pecas.js`). Não há pagamento no site.

@@ -52,6 +52,7 @@ hostinger up dist --domain lojaoversoul.com.br
 | Textos da página inicial, título e descrição para o Google | `index.html` |
 | Cores | `src/styles/tokens.css` (o bege `--bg` é o mesmo do fundo das fotos: não mude um sem o outro) |
 | Fotos | `python3 scripts/imagens.py` lê `../loja/assets-source/` (camisa sozinha) e `fonte/` (com modelo) e grava `public/img/` (precisa de Pillow e numpy) |
+| Fotos da capa | `HERO` em `scripts/imagens.py`: duas fotos com modelo de `fonte/` (a da esquerda é a do celular) |
 | Coleção que aparece na página da camisa ("Carta Viva") | `colecao` da camisa em `LISTA` (`src/data/pecas.js`); sem ela, aparece "Camisas" |
 
 ### Fotos com modelo de uma coleção

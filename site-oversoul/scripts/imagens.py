@@ -14,7 +14,7 @@ Saída:
   grade/<slug>-modelo.webp, 720 x 900                     -> catálogo, primeira foto do card (só com foto de modelo)
   peca/<slug>-costas|frente(-800).webp, 1080 x 1350/800   -> página da peça, a camisa sozinha
   peca/<slug>-modelo-costas|frente(-800).webp             -> página da peça, com modelo (só com foto de modelo)
-  hero/corpo|perto(-m).webp                               -> díptico da capa
+  hero/corpo|perto.webp, 1400 x 1400; corpo-m.webp, 900 x 1800 -> díptico da capa (fotos com modelo de HERO)
   feed/feed-01..12.webp, 640 x 640                        -> grade do Instagram (provisória)
 """
 from pathlib import Path
@@ -41,7 +41,8 @@ PECAS = {
 }
 # enquadramento das fotos com modelo: onde fica o centro do corte 4:5, de 0 (esquerda) a 1 (direita); 0.5 se não listado
 CENTRO = {}
-HERO = {'corpo': 'jesus-vive-preta', 'perto': 'venceu-a-morte-preta'}
+# capa: duas fotos com modelo da mesma camisa, (slug, lado). A da esquerda é a única no celular (corpo-m: o meio dela)
+HERO = {'corpo': ('jesus-esta-voltando-preta', 'costas'), 'perto': ('jesus-esta-voltando-preta', 'frente')}
 # feed provisório: ('modelo', slug, lado) é a foto com modelo inteira; (slug, lado) é a camisa sozinha recortada
 FEED = [
     ('modelo', 'faith-branca', 'costas'), ('jesus-vive-preta', 'verso'), ('modelo', 'evangelho-branca', 'costas'),
@@ -126,16 +127,17 @@ for slug in PECAS:
         if lado == 'costas':
             save(fit(im, 720, 900), OUT / 'grade' / f'{slug}-modelo.webp', edge=False)
 
-# capa: à esquerda a camisa inteira; à direita outra, mais de perto. No celular, só a da esquerda, com mais fundo em
-# cima e embaixo (a tela é mais alta que a foto)
-corpo = load(HERO['corpo'], 'verso')
-save(corpo, OUT / 'hero' / 'corpo.webp')
-perto = load(HERO['perto'], 'verso').crop((170, 230, 910, 1155))  # 740 x 925, 4:5
-save(perto, OUT / 'hero' / 'perto.webp')
-save(fit(perto, 720, 900), OUT / 'hero' / 'perto-m.webp')
-tall = Image.new('RGB', (900, 1800), BG)
-tall.paste(fit(corpo, 900, 1125), (0, 300))
-save(tall, OUT / 'hero' / 'corpo-m.webp')
+# capa: as fotos inteiras (quadradas), porque o CSS as cobre na metade da tela com o topo preso, e a proporção da
+# metade muda com a tela; no celular, uma fatia vertical do meio da foto da esquerda
+for nome, (slug, lado) in HERO.items():
+    im = modelo(slug, lado)
+    s = min(im.size)
+    sq = im.crop(((im.width - s) // 2, 0, (im.width + s) // 2, s))  # quadrado preso no topo: a cabeça fica
+    save(fit(sq, 1400, 1400), OUT / 'hero' / f'{nome}.webp', edge=False)
+    if nome == 'corpo':
+        save(fit(sq.crop((s // 4, 0, s - s // 4, s)), 900, 1800), OUT / 'hero' / 'corpo-m.webp', edge=False)
+for velho in ('perto-m.webp',):
+    (OUT / 'hero' / velho).unlink(missing_ok=True)
 
 # feed provisório: fotos com modelo (quadradas, inteiras) e camisas recortadas em quadrado
 for i, item in enumerate(FEED, 1):

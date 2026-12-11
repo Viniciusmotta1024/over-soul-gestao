@@ -14,7 +14,7 @@
   --rule: #d3c5a9;    /* fios */
   --soft: #e0d5bd;    /* fotos do feed carregando */
   --wall: #e8dfcb;    /* fundo do hero antes das fotos (o mesmo bege delas) */
-  --on-hero: #2b1f16; /* nav sobre o hero: escura, porque as fotos são claras */
+  --on-hero: #ffffff; /* nav sobre o hero: branca sobre as fotos com modelo (com a sombra do alto, hero.css) */
   --glass: rgba(43, 31, 22, 0.55);
 
   --font: 'General Sans', 'Helvetica Neue', Arial, sans-serif;
