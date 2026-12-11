@@ -4,7 +4,7 @@ Loja da OverSoul: capa com duas fotos lado a lado, catálogo com compra rápida,
 fecha o pedido pelo WhatsApp e troca de página em quadrados. Feita com Vite, HTML, CSS e JavaScript puros, GSAP
 e Lenis. A estrutura veio do modelo "argila"; as cores, as fotos e os textos são os da OverSoul (`../loja`).
 
-No ar (endereço provisório da Hostinger): https://glad-greenyellow-alpaca-57.hostingersite.com
+No ar: https://lojaoversoul.com.br (site `lojaoversoul.com.br` na Hostinger)
 
 ## Rodar no computador
 
@@ -36,10 +36,9 @@ na Hostinger, suba o conteúdo de `dist/` para o `public_html` do site (Gerencia
 CLI da Hostinger:
 
 ```bash
-hostinger up dist --domain glad-greenyellow-alpaca-57.hostingersite.com
+hostinger up dist --domain lojaoversoul.com.br
 ```
 
-Quando o domínio próprio estiver ligado ao site na Hostinger, troque o domínio no comando acima.
 
 ## Onde mudar cada coisa
 
