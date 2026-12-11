@@ -6,10 +6,15 @@ a estrutura, o motion e as regras de qualidade. O que mudou para a OverSoul:
 - **Cores**: a página é bege `#E8DFCB` (`--bg`), o mesmo fundo das fotos das camisas, que emendam sem borda; texto
   `#2B1F16`, secundário `#6E5E4F`, fios `#D3C5A9`. Onde o guia diz "branco `#ffffff`", leia `--bg`. Os quadrados da
   troca de página leem `--bg` (`src/motion/troca.js`); a abertura e a cobertura do `<head>` usam `#e8dfcb` direto.
-- **Fotos**: não há fotos com modelo. No catálogo, `<slug>-modelo.webp` é a camisa de costas e `<slug>-frente.webp` a
-  frente; a página da camisa tem duas fotos (Costas, Frente). As fotos saem de `../loja/assets-source/` por
-  `scripts/imagens.py`, que só recorta, reduz e confere que a borda sai em `#E8DFCB` exato. Não redesenhe nem gere
-  as camisas com IA: a arte tem que ser a original.
+- **Fotos**: a camisa sozinha sai de `../loja/assets-source/` (`<slug>-costas|frente.webp`, borda em `#E8DFCB`
+  exato). As fotos com modelo vêm por coleção, em `fonte/<coleção>/<slug>-costas|frente.jpg` (ao ar livre, sem
+  fundo bege), e viram `grade/<slug>-modelo.webp` e `peca/<slug>-modelo-costas|frente.webp`. `scripts/paginas.mjs`
+  vê se esses arquivos existem: com eles, o card abre com a pessoa e troca para a camisa de costas no hover, e a
+  página tem quatro fotos (Modelo, costas; Modelo, frente; Costas; Frente); sem eles, o card vai das costas para a
+  frente e a página tem duas. `scripts/imagens.py` só enquadra em 4:5, reduz e converte. Não redesenhe, retoque nem
+  gere as camisas ou as fotos com IA: a arte e as fotos têm que ser as originais.
+- **Coleções**: `colecao` em cada camisa da `LISTA` (`src/data/pecas.js`) aparece no alto da página da camisa e na
+  busca. A ordem da `LISTA` é a do catálogo: as coleções com foto de modelo primeiro, uma linha de quatro.
 - **Nav**: escura sobre o hero (as fotos são claras). Sem o botão de conta: login não faz parte do site.
 - **Peças**: cada cor de uma estampa é uma peça (`is-the-same-preta`, `is-the-same-branca`), com `nome` e `cor`
   separados e `ref` (versículo) opcional. Tamanhos P, M, G, GG e G1. Preço R$ 89,90.

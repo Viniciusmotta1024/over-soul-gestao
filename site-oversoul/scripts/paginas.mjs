@@ -13,12 +13,20 @@ export const INSTAGRAM = 'https://www.instagram.com/';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const total = String(PECAS.length).padStart(2, '0');
 
+// fotos de cada peça: com modelo (quando scripts/imagens.py achou as fotos em fonte/<coleção>/) e a camisa sozinha
+const temModelo = (p) => existsSync(`public/img/peca/${p.slug}-modelo-costas.webp`);
+const fotos = (p) => [
+  ...(temModelo(p) ? [['modelo-costas', 'Modelo, costas'], ['modelo-frente', 'Modelo, frente']] : []),
+  ['costas', 'Costas'],
+  ['frente', 'Frente'],
+];
+
 // ---------- grade ----------
 const card = (p) => `        <li class="card" data-slug="${p.slug}">
           <div class="card__media">
             <a class="card__fig" href="${p.url}" data-troca aria-label="${esc(p.nome)}, ${p.cor.toLowerCase()}, ${money(p.preco)}">
-              <img class="card__img card__img--1" src="/img/grade/${p.slug}-modelo.webp" alt="${esc(p.alt)}, costas" width="720" height="900" loading="lazy" decoding="async" />
-              <img class="card__img card__img--2" src="/img/grade/${p.slug}-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" />
+              <img class="card__img card__img--1" src="/img/grade/${p.slug}-${temModelo(p) ? 'modelo' : 'costas'}.webp" alt="${esc(p.alt)}, ${temModelo(p) ? 'com modelo' : 'costas'}" width="720" height="900" loading="lazy" decoding="async" />
+              <img class="card__img card__img--2" src="/img/grade/${p.slug}-${temModelo(p) ? 'costas' : 'frente'}.webp" alt="" width="720" height="900" loading="lazy" decoding="async" />
             </a>
             <div class="card__quick"><span class="dim">Adicionar</span><span class="card__sizes">${p.tamanhos.map((t) => `<button type="button" data-add="${p.slug}" data-size="${t}">${t}</button>`).join('')}</span></div>
           </div>
@@ -48,7 +56,7 @@ const paineis = `<!-- paineis:inicio (gerado por scripts/paginas.mjs; não edita
   <aside class="panel panel--busca" data-name="busca" aria-label="Buscar" aria-hidden="true">
     <label class="busca__field"><span class="sr-only">Buscar camisa</span><input class="busca__in" type="search" placeholder="Buscar camisa" autocomplete="off" /></label>
     <ul class="busca__list">
-${PECAS.map((p) => `      <li data-q="${esc(`${p.nome} ${p.cor} ${p.cat} ${p.ref || ''}`.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''))}"><a href="${p.url}" data-troca><img src="/img/grade/${p.slug}-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" /><span>${esc(p.nome)} <span class="dim">· ${p.cor.toLowerCase()}</span></span><span class="dim">${money(p.preco)}</span></a></li>`).join('\n')}
+${PECAS.map((p) => `      <li data-q="${esc(`${p.nome} ${p.cor} ${p.cat} ${p.ref || ''} ${p.colecao || ''}`.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''))}"><a href="${p.url}" data-troca><img src="/img/grade/${p.slug}-frente.webp" alt="" width="720" height="900" loading="lazy" decoding="async" /><span>${esc(p.nome)} <span class="dim">· ${p.cor.toLowerCase()}</span></span><span class="dim">${money(p.preco)}</span></a></li>`).join('\n')}
     </ul>
     <p class="busca__none dim" hidden>Nenhuma camisa com esse nome.</p>
   </aside>
@@ -74,8 +82,7 @@ index = fill(index, 'paineis', paineis);
 writeFileSync('index.html', index);
 
 // ---------- páginas das peças ----------
-const FOTOS = [['modelo', 'Costas'], ['frente', 'Frente']];
-const head = (p) => `<!doctype html>
+const head = (p, primeira = fotos(p)[0][0]) => `<!doctype html>
 <html lang="pt-BR" class="pg-peca">
 <head>
   <meta charset="utf-8" />
@@ -85,7 +92,7 @@ const head = (p) => `<!doctype html>
   <meta name="theme-color" content="#e8dfcb" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preload" as="font" type="font/woff2" href="/src/fonts/general-sans-400.woff2" crossorigin />
-  <link rel="preload" as="image" type="image/webp" href="/img/peca/${p.slug}-modelo.webp" imagesrcset="/img/peca/${p.slug}-modelo-800.webp 800w, /img/peca/${p.slug}-modelo.webp 1080w" imagesizes="(max-width: 760px) 100vw, min(40vw, 80svh, 660px)" />
+  <link rel="preload" as="image" type="image/webp" href="/img/peca/${p.slug}-${primeira}.webp" imagesrcset="/img/peca/${p.slug}-${primeira}-800.webp 800w, /img/peca/${p.slug}-${primeira}.webp 1080w" imagesizes="(max-width: 760px) 100vw, min(40vw, 80svh, 660px)" />
   <script>
     // chegou por uma troca de página (motion/troca.js): a tela nasce coberta de branco e só faz a metade de descobrir
     (function () {
@@ -112,6 +119,7 @@ const feedCopy = feed.replace(/<a /g, '<a tabindex="-1" ').replace(/alt="[^"]*"/
 
 const page = (p, i) => {
   const one = p.tamanhos.length === 1;
+  const FOTOS = fotos(p);
   const sizes = (name) => p.tamanhos.map((t) => `<label class="size"><input type="radio" name="${name}" value="${t}"${one ? ' checked' : ''} /><span>${t}</span></label>`).join('');
   return `${head(p)}
 <body data-slug="${p.slug}">
@@ -127,7 +135,7 @@ const page = (p, i) => {
   <main class="peca">
     <aside class="peca__info">
       <div class="peca__top">
-        <p class="peca__k dim" data-in>${COLECAO}${p.novo ? ' · Lançamento' : ''} · ${p.n}/${total}</p>
+        <p class="peca__k dim" data-in>${esc(p.colecao || COLECAO)}${p.novo ? ' · Lançamento' : ''} · ${p.n}/${total}</p>
         <h1 class="peca__t" data-in>${esc(p.nome)}</h1>${p.ref ? `\n        <p class="peca__ref dim" data-in>${esc(p.ref)}</p>` : ''}
         <p class="peca__price" data-in>${money(p.preco)} <span class="dim">· ${p.cor.toLowerCase()}</span></p>
         <p class="peca__desc" data-in>${esc(p.desc)}</p>

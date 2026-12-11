@@ -51,18 +51,36 @@ hostinger up dist --domain lojaoversoul.com.br
 | Instagram | `INSTAGRAM` em `scripts/paginas.mjs` e os links do feed e do rodapé no `index.html` |
 | Textos da página inicial, título e descrição para o Google | `index.html` |
 | Cores | `src/styles/tokens.css` (o bege `--bg` é o mesmo do fundo das fotos: não mude um sem o outro) |
-| Fotos | `python3 scripts/imagens.py` lê `../loja/assets-source/` e grava `public/img/` (precisa de Pillow e numpy) |
+| Fotos | `python3 scripts/imagens.py` lê `../loja/assets-source/` (camisa sozinha) e `fonte/` (com modelo) e grava `public/img/` (precisa de Pillow e numpy) |
+| Coleção que aparece na página da camisa ("Carta Viva") | `colecao` da camisa em `LISTA` (`src/data/pecas.js`); sem ela, aparece "Camisas" |
 
-Camisa nova: as fotos em `../loja/assets-source/<camisa>/<cor>-frente.png` e `<cor>-verso.png` (1080 × 1350, fundo
+### Fotos com modelo de uma coleção
+
+1. Ponha as fotos em `fonte/<coleção>/`, duas por camisa, com o slug da camisa no nome: `<slug>-costas.jpg` e
+   `<slug>-frente.jpg` (o slug é o da `LISTA`, por exemplo `faith-branca`). Ex.: `fonte/carta-viva/faith-branca-costas.jpg`.
+2. Na `LISTA` do `src/data/pecas.js`, ponha `colecao: '<Nome da coleção>'` nessas camisas (e, se quiser, suba as linhas
+   delas para o começo: a ordem da lista é a do catálogo).
+3. Rode `python3 scripts/imagens.py` e depois `npm run build`.
+
+O script acha as fotos sozinho. Com elas, o card do catálogo abre com a pessoa (e mostra a camisa sozinha ao passar o
+mouse) e a página da camisa ganha duas fotos a mais no começo (Modelo, costas; Modelo, frente). As fotos só são
+enquadradas em 4:5 pelo centro; se uma pessoa ficar cortada, acerte o centro do corte em `CENTRO` no `imagens.py`.
+Funcionam melhor quadradas ou verticais, com 1350 px de altura ou mais.
+
+### Camisa nova
+
+As fotos em `../loja/assets-source/<camisa>/<cor>-frente.png` e `<cor>-verso.png` (1080 × 1350, fundo
 `#E8DFCB`), uma linha em `PECAS` do `scripts/imagens.py`, uma linha em `LISTA` do `src/data/pecas.js`, e a contagem
 "12 camisas" no `index.html`.
 
 ## O que ainda falta
 
 - Endereço do Instagram (hoje os links levam à página inicial do Instagram) e fotos de verdade do perfil: as 12 da
-  seção "No Instagram" são recortes das fotos das camisas.
-- Fotos com pessoas vestindo as camisas, para a capa e o catálogo.
+  seção "No Instagram" são as fotos da Carta Viva e recortes das fotos das camisas.
+- Fotos com modelo das outras coleções (a Carta Viva já tem: Faith, Frutos do Espírito, Evangelho e Jesus está
+  voltando) e o nome da coleção de cada camisa.
 - "A mensagem por trás da arte" de cada camisa (hoje todas têm o mesmo texto sobre tecido e modelagem).
-- Versículos de Jesus Vive, Venceu a Morte, Jesus está voltando, Jesus Cristo e Faith, se existirem.
+- Versículos de Jesus Vive, Venceu a Morte e Jesus Cristo, se existirem (os de Jesus está voltando, Marcos 13:32, e
+  Faith, Mateus 17:20, vieram da própria estampa).
 - Política de troca, e-mail e horário de atendimento (ficaram de fora para não inventar).
 - Logo em arquivo (SVG): hoje é o nome escrito na fonte do site.
