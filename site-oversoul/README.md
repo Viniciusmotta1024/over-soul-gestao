@@ -68,6 +68,33 @@ mouse) e a página da camisa ganha duas fotos a mais no começo (Modelo, costas;
 enquadradas em 4:5 pelo centro; se uma pessoa ficar cortada, acerte o centro do corte em `CENTRO` no `imagens.py`.
 Funcionam melhor quadradas ou verticais, com 1350 px de altura ou mais.
 
+### Vista o seu Ministério (carta de apresentação)
+
+Página própria em `lojaoversoul.com.br/vista-o-seu-ministerio/`, para igrejas, ministérios, eventos e empresas: a
+carta, como funciona, a arte, o DTF, a camisa, exemplos e um formulário de orçamento que abre o WhatsApp com a
+mensagem pronta. Os textos ficam em `vista-o-seu-ministerio/index.html`, o visual em `src/sections/ministerio.css` e o
+formulário em `src/ministerio.js`.
+
+A mesma página vira o PDF A4 de cinco folhas (o `@media print` do CSS), que fica em
+`public/vista-o-seu-ministerio/oversoul-vista-o-seu-ministerio.pdf`. Depois de mudar um texto, gere o PDF de novo:
+
+```bash
+npm run build
+```
+
+```bash
+npx vite preview --port 4173
+```
+
+e, em outro terminal (precisa do Playwright: `npm i -D playwright`):
+
+```bash
+node scripts/carta-pdf.mjs
+```
+
+O script avisa se alguma folha passou do tamanho da página; ele grava o PDF em `public/` e em `dist/`. A imagem que
+aparece quando o link é mandado no WhatsApp é `public/img/ministerio/og.jpg` (`OG` no `scripts/imagens.py`).
+
 ### Camisa nova
 
 As fotos em `../loja/assets-source/<camisa>/<cor>-frente.png` e `<cor>-verso.png` (1080 × 1350, fundo
@@ -85,3 +112,5 @@ As fotos em `../loja/assets-source/<camisa>/<cor>-frente.png` e `<cor>-verso.png
   Faith, Mateus 17:20, vieram da própria estampa).
 - Política de troca, e-mail e horário de atendimento (ficaram de fora para não inventar).
 - Logo em arquivo (SVG): hoje é o nome escrito na fonte do site.
+- Vista o seu Ministério: quantidade mínima, valor da criação da arte, prazo de produção, forma de pagamento,
+  modelos e cores de camisa disponíveis e como funciona a entrega (a página fala desses pontos sem números).

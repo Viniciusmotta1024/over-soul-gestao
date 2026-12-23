@@ -16,6 +16,7 @@ Saída:
   peca/<slug>-modelo-costas|frente(-800).webp             -> página da peça, com modelo (só com foto de modelo)
   hero/corpo|perto.webp, 1400 x 1400; corpo-m.webp, 900 x 1800 -> díptico da capa (fotos com modelo de HERO)
   feed/feed-01..12.webp, 640 x 640                        -> grade do Instagram (provisória)
+  ministerio/og.jpg, 1200 x 630                            -> prévia do link do Vista o seu Ministério (fotos de OG)
 """
 from pathlib import Path
 import numpy as np
@@ -43,6 +44,8 @@ PECAS = {
 CENTRO = {}
 # capa: duas fotos com modelo da mesma camisa, (slug, lado). A da esquerda é a única no celular (corpo-m: o meio dela)
 HERO = {'corpo': ('jesus-esta-voltando-preta', 'costas'), 'perto': ('jesus-esta-voltando-preta', 'frente')}
+# prévia do link do Vista o seu Ministério (WhatsApp, redes): fotos com modelo lado a lado, cortadas pelo meio
+OG = [('faith-branca', 'costas'), ('frutos-do-espirito-preta', 'costas'), ('jesus-esta-voltando-preta', 'costas')]
 # feed provisório: ('modelo', slug, lado) é a foto com modelo inteira; (slug, lado) é a camisa sozinha recortada
 FEED = [
     ('modelo', 'faith-branca', 'costas'), ('jesus-vive-preta', 'verso'), ('modelo', 'evangelho-branca', 'costas'),
@@ -148,5 +151,16 @@ for i, item in enumerate(FEED, 1):
     else:
         sq = load(*item).crop((175, 325, 905, 1055))
     save(fit(sq, 640, 640), OUT / 'feed' / f'feed-{i:02d}.webp', edge=False)
+
+# prévia do link: cada foto numa faixa vertical do meio (1200 / len(OG) x 630), em JPEG (o WebP não abre em toda prévia)
+og = Image.new('RGB', (1200, 630), BG)
+w = 1200 // len(OG)
+for i, (slug, lado) in enumerate(OG):
+    im = modelo(slug, lado)
+    cw = round(im.height * w / 630)
+    x0 = (im.width - cw) // 2
+    og.paste(fit(im.crop((x0, 0, x0 + cw, im.height)), w, 630), (i * w, 0))
+(OUT / 'ministerio').mkdir(parents=True, exist_ok=True)
+og.save(OUT / 'ministerio' / 'og.jpg', quality=84, optimize=True, progressive=True)
 
 print(f'{len(PECAS)} camisas ({len(com_modelo)} com modelo: {", ".join(com_modelo)}), capa e {len(FEED)} quadrados do feed em {OUT}/')
