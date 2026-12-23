@@ -117,5 +117,4 @@ As fotos em `../loja/assets-source/<camisa>/<cor>-frente.png` e `<cor>-verso.png
   Faith, Mateus 17:20, vieram da própria estampa).
 - Política de troca, e-mail e horário de atendimento (ficaram de fora para não inventar).
 - Logo em arquivo (SVG): hoje é o nome escrito na fonte do site.
-- Vista o seu Ministério: se os 20 a 25 dias de produção são dias úteis ou corridos, e os nomes das 11 cores (os da
-  página foram dados a partir da cartela).
+- Vista o seu Ministério: os nomes das 11 cores (os da página foram dados a partir da cartela).
