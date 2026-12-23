@@ -24,9 +24,9 @@ main { padding: 0 var(--gut); }
   display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px 32px;
   padding-top: 18px; border-top: 1px solid var(--rule); margin-bottom: clamp(32px, 4.4vw, 64px);
 }
-.m-h2 { font-weight: 300; font-size: clamp(32px, 3.6vw, 56px); line-height: 1.04; letter-spacing: -0.03em; }
+.m-h2 { font-weight: 500; font-size: clamp(32px, 3.6vw, 56px); line-height: 1.04; letter-spacing: -0.03em; }
 .m-head__note { font-size: 14px; max-width: 46ch; }
-.m-h3 { font-weight: 400; font-size: clamp(20px, 1.7vw, 26px); line-height: 1.2; letter-spacing: -0.02em; }
+.m-h3 { font-weight: 500; font-size: clamp(20px, 1.7vw, 26px); line-height: 1.2; letter-spacing: -0.02em; }
 
 .m-dl { font-size: 14px; }
 .m-dl div { display: grid; grid-template-columns: minmax(96px, 0.42fr) 1fr; gap: 16px; padding: 11px 0; border-top: 1px solid var(--rule); }
@@ -35,7 +35,7 @@ main { padding: 0 var(--gut); }
 /* ---------- capa ---------- */
 .m-hero { padding-top: calc(var(--nav-h) + clamp(44px, 9svh, 112px)); }
 .m-hero__k { font-size: 13px; letter-spacing: 0.01em; }
-.m-hero__t { margin-top: clamp(14px, 1.6vw, 24px); font-weight: 300; font-size: clamp(52px, 9.2vw, 160px); line-height: 0.94; letter-spacing: -0.045em; }
+.m-hero__t { margin-top: clamp(14px, 1.6vw, 24px); font-weight: 500; font-size: clamp(52px, 9.2vw, 160px); line-height: 0.94; letter-spacing: -0.045em; }
 .m-hero__row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px clamp(32px, 5vw, 96px); }
 .m-hero__lead { max-width: 30ch; padding-bottom: 0.3em; font-size: clamp(18px, 1.6vw, 24px); line-height: 1.38; letter-spacing: -0.01em; }
 .m-hero__fotos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--col-gap); margin-top: clamp(36px, 5vw, 80px); }
@@ -55,7 +55,7 @@ main { padding: 0 var(--gut); }
 .m-passos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(40px, 4.4vw, 64px) var(--col-gap); }
 .m-passo { padding-top: 14px; border-top: 1px solid var(--rule); }
 .m-passo__n { font-size: 13px; }
-.m-passo__t { margin: clamp(18px, 2.4vw, 36px) 0 10px; font-weight: 400; font-size: clamp(20px, 1.7vw, 26px); letter-spacing: -0.02em; }
+.m-passo__t { margin: clamp(18px, 2.4vw, 36px) 0 10px; font-weight: 500; font-size: clamp(20px, 1.7vw, 26px); letter-spacing: -0.02em; }
 .m-passo__p { max-width: 36ch; font-size: 15px; }
 
 /* ---------- a arte ---------- */
@@ -65,7 +65,7 @@ main { padding: 0 var(--gut); }
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px var(--col-gap); align-items: end;
   margin-top: clamp(56px, 7vw, 104px);
 }
-.m-frase { grid-column: 1 / 8; font-weight: 300; font-size: clamp(32px, 3.6vw, 56px); line-height: 1.04; letter-spacing: -0.03em; }
+.m-frase { grid-column: 1 / 8; font-weight: 500; font-size: clamp(32px, 3.6vw, 56px); line-height: 1.04; letter-spacing: -0.03em; }
 .m-correcao__p { grid-column: 9 / 13; max-width: 40ch; font-size: 15px; }
 
 /* ---------- DTF ---------- */
@@ -92,6 +92,19 @@ main { padding: 0 var(--gut); }
 .m-medidas thead th { color: var(--dim); }
 
 /* ---------- exemplos ---------- */
+/* o essencial: a caixa escura, como na página */
+.m-ess { margin-bottom: clamp(40px, 5vw, 72px); padding: clamp(26px, 3vw, 44px); border-radius: clamp(18px, 2vw, 30px); background: var(--fg); color: var(--bg); }
+.m-ess__t { font-weight: 500; font-size: 15px; color: rgb(var(--bg-rgb) / 0.62); }
+.m-ess__l { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px var(--col-gap); margin-top: 18px; }
+.m-ess__l > div { padding-top: 14px; border-top: 1px solid rgb(var(--bg-rgb) / 0.18); }
+.m-ess__l dt { font-size: 13px; color: rgb(var(--bg-rgb) / 0.66); }
+.m-ess__l b { display: block; margin-top: 10px; font-weight: 500; font-size: clamp(28px, 3vw, 46px); line-height: 1; letter-spacing: -0.045em; }
+.m-ess__l span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.4; color: rgb(var(--bg-rgb) / 0.74); }
+.m-ess__cores { margin-top: 24px; padding-top: 14px; border-top: 1px solid rgb(var(--bg-rgb) / 0.18); }
+.m-ess__cores p { font-size: 13px; color: rgb(var(--bg-rgb) / 0.66); }
+.m-ess__cores ul { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 10px; font-size: 13px; }
+.m-ess__cores li { display: flex; align-items: center; gap: 6px; }
+.m-ess__cores i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(var(--bg-rgb) / 0.3); }
 .m-ex { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px var(--col-gap); }
 .m-ex img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .m-ex span { display: block; margin-top: 6px; font-size: 13px; }
@@ -146,7 +159,7 @@ main { padding: 0 var(--gut); }
 
 /* ---------- fecho ---------- */
 .m-fim { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px var(--col-gap); align-items: end; }
-.m-fim__say { grid-column: 1 / 7; padding-top: 18px; border-top: 1px solid var(--rule); font-weight: 300; font-size: clamp(36px, 4.4vw, 68px); line-height: 1.02; letter-spacing: -0.035em; }
+.m-fim__say { grid-column: 1 / 7; padding-top: 18px; border-top: 1px solid var(--rule); font-weight: 500; font-size: clamp(36px, 4.4vw, 68px); line-height: 1.02; letter-spacing: -0.035em; }
 .m-fim__dl { grid-column: 8 / 13; }
 
 .mfoot {
@@ -257,6 +270,19 @@ main { padding: 0 var(--gut); }
   .m-medidas th, .m-medidas td { padding: 1.5mm 0; }
 
   /* folha 4: as camisas, quatro por linha */
+  .m-ess { margin-bottom: 0; padding: 6mm 7mm 6mm; border-radius: 4mm; }
+  .m-ess__t { font-size: 9pt; }
+  .m-ess__l { gap: 4mm 5mm; margin-top: 3mm; }
+  .m-ess__l > div { padding-top: 2.4mm; }
+  .m-ess__l dt { font-size: 7.5pt; }
+  .m-ess__l b { margin-top: 2.4mm; font-size: 19pt; }
+  .m-ess__l span { margin-top: 1.4mm; font-size: 7.5pt; }
+  .m-ess__cores { margin-top: 4.4mm; padding-top: 2.4mm; }
+  .m-ess__cores p { font-size: 7.5pt; }
+  .m-ess__cores ul { gap: 1.6mm 3mm; margin-top: 2mm; font-size: 7.5pt; }
+  .m-ess__cores i { width: 2.6mm; height: 2.6mm; }
+  .folha > .m-ess { padding-top: 6mm; }
+  .folha > .m-ess + .m-sec { padding-top: 9mm; }
   .m-ex { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5mm 3mm; }
   .m-ex span { margin-top: 1mm; font-size: 7.5pt; }
 

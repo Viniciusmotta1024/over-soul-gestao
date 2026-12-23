@@ -1,7 +1,7 @@
 // Vista o seu Ministério (vista-o-seu-ministerio/index.html): a página do serviço para igrejas, ministérios e eventos.
-// Usa a troca de página, o Lenis, a barra de rolagem e a entrada dos títulos da loja; a vitrine 3D das camisas
-// (motion/vitrine3d.js, three.js) chega depois do texto, num import à parte. O orçamento monta a mensagem e abre o
-// WhatsApp. O PDF da carta sai de outra página (carta.html, scripts/carta-pdf.mjs).
+// Usa a troca de página, o Lenis, a barra de rolagem e a entrada dos títulos da loja; a camisa 3D (motion/camisa3d.js,
+// three.js) chega depois do texto, num import à parte, e troca de cor pelas bolinhas (sozinha, até alguém escolher).
+// O orçamento monta a mensagem e abre o WhatsApp. O PDF da carta sai de outra página (carta.html, scripts/carta-pdf.mjs).
 import './styles/tokens.css';
 import './styles/base.css';
 import './sections/ministerio.css';
@@ -22,14 +22,8 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fonts = Promise.all([
   document.fonts.load('300 40px "General Sans"'),
   document.fonts.load('400 15px "General Sans"'),
+  document.fonts.load('500 40px "General Sans"'),
 ]).catch(() => {});
-
-// a ordem do anel: as cores se alternam
-const ANEL = [
-  'jesus-esta-voltando-preta', 'faith-branca', 'viver-e-cristo-verde', 'cristo-em-mim-azul',
-  'frutos-do-espirito-preta', 'evangelho-branca', 'jesus-cristo-verde', 'venceu-a-morte-preta',
-  'is-the-same-branca', 'jesus-vive-preta', 'jesus-cristo-branca', 'is-the-same-preta',
-];
 
 fonts.then(() => {
   const troca = makeTroca({ reduced });
@@ -63,13 +57,17 @@ fonts.then(() => {
     history.replaceState(null, '', a.getAttribute('href'));
   });
 
-  // passos: o que está no meio da tela acende
-  document.querySelectorAll('.v-passos__l li').forEach((li) => {
-    ScrollTrigger.create({
-      trigger: li, start: 'top 62%', end: 'bottom 62%',
-      onToggle: (self) => li.classList.toggle('is-on', self.isActive),
+  // o essencial e os passos chegam em sequência quando a lista entra na tela
+  if (!reduced) {
+    [['.v-ess__l', '.v-ess__i'], ['.v-passos__l', '.v-passos__l li'], ['.v-specs', '.v-specs li']].forEach(([lista, itens]) => {
+      const els = gsap.utils.toArray(itens);
+      gsap.set(els, { autoAlpha: 0, y: 34 });
+      ScrollTrigger.create({
+        trigger: lista, start: 'top 86%', once: true,
+        onEnter: () => gsap.to(els, { autoAlpha: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08 }),
+      });
     });
-  });
+  }
 
   // cartões: inclinam em 3D seguindo o mouse, com um brilho no ponto
   if (!reduced && matchMedia('(hover: hover)').matches) {
@@ -110,34 +108,42 @@ fonts.then(() => {
     });
   });
 
-  // vitrine 3D: three.js só depois do texto
-  import('./motion/vitrine3d.js').then(({ vitrine }) => {
-    const elAnel = document.querySelector('[data-vitrine="anel"]');
-    const elGiro = document.querySelector('[data-vitrine="giro"]');
-    const anel = vitrine(elAnel, {
-      modo: 'anel', pecas: ANEL, reduced, lenis,
-      onReady: () => elAnel.classList.add('is-3d'),
-      // o anel fica na faixa entre os botões e o pé da capa (onde vai a dica de arrastar)
-      area: () => {
-        const topo = elAnel.getBoundingClientRect().top;
-        const go = document.querySelector('.v-hero__go').getBoundingClientRect();
-        const pe = matchMedia('(hover: hover)').matches ? 52 : 22;
-        return { top: go.bottom - topo + 26, bottom: elAnel.clientHeight - pe };
-      },
+  // camisa 3D: three.js só depois do texto
+  const elCamisa = document.querySelector('[data-camisa]');
+  const nomeCor = document.querySelector('[data-cor-nome]');
+  const bolinhas = [...document.querySelectorAll('.v-cores .v-cor')];
+  let camisa = null;
+  let roda = null; // troca sozinha de cor até alguém escolher
+  const escolhe = (btn) => {
+    bolinhas.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    nomeCor.textContent = btn.dataset.nome;
+    camisa?.setCor(btn.dataset.cor);
+  };
+  bolinhas.forEach((btn) => btn.addEventListener('click', () => {
+    if (roda) { roda.kill(); roda = null; }
+    escolhe(btn);
+  }));
+  const inicial = bolinhas.find((b) => b.getAttribute('aria-pressed') === 'true') || bolinhas[0];
+
+  import('./motion/camisa3d.js').then(({ camisa3d }) => {
+    camisa = camisa3d(elCamisa, {
+      cor: inicial.dataset.cor, reduced, lenis,
+      onReady: () => elCamisa.classList.add('is-3d'),
     });
-    const giro = vitrine(elGiro, {
-      modo: 'giro', pecas: ['jesus-esta-voltando-preta'], reduced, lenis,
-      onReady: () => elGiro.classList.add('is-3d'),
-    });
-    if (!anel || !giro) { html.classList.add('no-3d'); return; }
+    if (!camisa) { html.classList.add('no-3d'); return; }
     ScrollTrigger.create({
       trigger: '.v-hero', start: 'top top', end: 'bottom top',
-      onUpdate: (self) => anel.setProgress(self.progress),
+      onUpdate: (self) => camisa.setProgress(self.progress),
     });
-    ScrollTrigger.create({
-      trigger: '.v-passos', start: 'top 80%', end: 'bottom 40%',
-      onUpdate: (self) => giro.setProgress(self.progress),
-    });
+    if (!reduced) {
+      let i = bolinhas.indexOf(inicial);
+      const passo = () => {
+        i = (i + 1) % bolinhas.length;
+        escolhe(bolinhas[i]);
+        roda = gsap.delayedCall(2.6, passo);
+      };
+      roda = gsap.delayedCall(3.4, passo);
+    }
   }).catch(() => html.classList.add('no-3d'));
 
   document.fonts.ready.then(() => ScrollTrigger.refresh());
@@ -155,11 +161,17 @@ function mensagem() {
     ['Igreja, ministério ou evento', v('grupo')],
     ['Quantidade', v('qtd')],
     ['Arte', v('arte')],
+    ['Cores', f.getAll('cor').join(', ')],
   ].filter(([, x]) => x).map(([k, x]) => `*${k}:* ${x}`);
   return ['Olá, OverSoul! Quero um orçamento do Vista o seu Ministério.', ...(linhas.length ? ['', ...linhas] : [])].join('\n');
 }
 
+const coresForm = document.querySelector('[data-cores-form]');
+const coresTexto = coresForm.textContent;
+
 function mostrar() {
+  const cores = new FormData(form).getAll('cor');
+  coresForm.textContent = cores.length ? cores.join(', ') : coresTexto;
   // a prévia mostra o negrito do WhatsApp como negrito
   previa.innerHTML = mensagem()
     .replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))

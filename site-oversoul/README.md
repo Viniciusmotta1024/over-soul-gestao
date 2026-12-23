@@ -72,12 +72,15 @@ Funcionam melhor quadradas ou verticais, com 1350 px de altura ou mais.
 ### Vista o seu Ministério
 
 Página própria em `lojaoversoul.com.br/vista-o-seu-ministerio/`, para igrejas, ministérios, eventos e empresas. É
-curta de propósito: as camisas num anel 3D que gira (dá para arrastar), como funciona em quatro passos com uma camisa
-que vira com o scroll, quatro números da camisa, as dúvidas e um orçamento de poucos toques que abre o WhatsApp com a
-mensagem pronta. Os textos ficam em `vista-o-seu-ministerio/index.html`, o visual em `src/sections/ministerio.css`, o
-formulário e as animações em `src/ministerio.js`, e o 3D em `src/motion/vitrine3d.js` (three.js). O 3D usa as fotos de
-`public/img/grade/` como estão: o fundo bege só fica transparente na hora de desenhar. Sem WebGL, a página mostra as
-fotos paradas; com movimento reduzido, um quadro parado do anel.
+curta de propósito: no alto, uma camisa 3D lisa que balança, gira quando arrastada e troca entre as 11 cores
+disponíveis (as bolinhas ao lado escolhem a cor); depois, "O essencial" numa faixa escura com os números que importam
+(pedido mínimo, prazo, valor da arte, arte pronta, pagamento e entrega), como funciona em quatro passos, a camisa
+(fotos reais, ficha e medidas), as dúvidas e um orçamento de poucos toques que abre o WhatsApp com a mensagem pronta.
+Os textos ficam em `vista-o-seu-ministerio/index.html`, o visual em `src/sections/ministerio.css`, o formulário e as
+animações em `src/ministerio.js`, e o 3D em `src/motion/camisa3d.js` (three.js e delaunator). A camisa 3D é desenhada
+no código, sem estampa e sem foto: a forma sai de um contorno, inflado por uma equação de Poisson, e o tecido é um
+material de malha. As cores ficam na lista de bolinhas `.v-cor` (`data-cor`, `data-nome`) do `index.html`, no
+formulário e na carta. Sem WebGL, a página mostra uma foto real parada; com movimento reduzido, um quadro parado.
 
 O PDF A4 de cinco folhas (`public/vista-o-seu-ministerio/oversoul-vista-o-seu-ministerio.pdf`) é a carta completa, com
 os textos longos. Ele sai de outra página, `vista-o-seu-ministerio/carta.html` (visual em `src/sections/carta.css`,
@@ -114,5 +117,5 @@ As fotos em `../loja/assets-source/<camisa>/<cor>-frente.png` e `<cor>-verso.png
   Faith, Mateus 17:20, vieram da própria estampa).
 - Política de troca, e-mail e horário de atendimento (ficaram de fora para não inventar).
 - Logo em arquivo (SVG): hoje é o nome escrito na fonte do site.
-- Vista o seu Ministério: quantidade mínima, valor da criação da arte, prazo de produção, forma de pagamento,
-  modelos e cores de camisa disponíveis e como funciona a entrega (a página fala desses pontos sem números).
+- Vista o seu Ministério: se os 20 a 25 dias de produção são dias úteis ou corridos, e os nomes das 11 cores (os da
+  página foram dados a partir da cartela).

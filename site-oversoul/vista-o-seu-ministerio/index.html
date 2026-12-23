@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Vista o seu Ministério · OverSoul</title>
-  <meta name="description" content="Camisas com a arte da sua igreja, do seu ministério ou do seu evento, com estampa em DTF. Peça o orçamento pelo WhatsApp." />
+  <meta name="description" content="Camisas oversize com a arte da sua igreja, do seu ministério ou do seu evento. A partir de 20 camisas, 11 cores, estampa em DTF. Peça o orçamento pelo WhatsApp." />
   <meta name="theme-color" content="#e8dfcb" />
   <meta property="og:title" content="Vista o seu Ministério · OverSoul" />
   <meta property="og:description" content="Camisas com a arte da sua igreja, do seu ministério ou do seu evento. Mais que uma roupa, uma mensagem: a de vocês." />
@@ -18,6 +18,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preload" as="font" type="font/woff2" href="/src/fonts/general-sans-300.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/src/fonts/general-sans-400.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/src/fonts/general-sans-500.woff2" crossorigin />
   <script>
     // chegou por uma troca de página (motion/troca.js): a tela nasce coberta e só faz a metade de descobrir
     (function () {
@@ -36,6 +37,7 @@
     <nav class="vnav__l" aria-label="Seções">
       <a class="ul" href="/" data-troca>Loja</a>
       <a class="ul vnav__so-largo" href="#como-funciona">Como funciona</a>
+      <a class="ul vnav__so-largo" href="#a-camisa">A camisa</a>
     </nav>
     <a class="brand" href="/" data-troca aria-label="OverSoul, início da loja"><span class="brand__in logo">OverSoul</span></a>
     <div class="vnav__r">
@@ -46,79 +48,111 @@
 
   <main>
     <section class="v-hero" id="topo" aria-labelledby="v-t">
-      <div class="v-hero__3d" data-vitrine="anel" aria-hidden="true">
-        <ul class="v-sem3d">
-          <li><img src="/img/grade/jesus-esta-voltando-preta-costas.webp" alt="" width="720" height="900" loading="lazy" /></li>
-          <li><img src="/img/grade/faith-branca-costas.webp" alt="" width="720" height="900" loading="lazy" /></li>
-          <li><img src="/img/grade/viver-e-cristo-verde-costas.webp" alt="" width="720" height="900" loading="lazy" /></li>
-          <li><img src="/img/grade/cristo-em-mim-azul-costas.webp" alt="" width="720" height="900" loading="lazy" /></li>
-        </ul>
-      </div>
       <div class="v-hero__txt">
-        <p class="v-k" data-lines>OverSoul para igrejas, ministérios e eventos</p>
+        <p class="v-tag">OverSoul para igrejas, ministérios e eventos</p>
         <h1 class="v-hero__t" id="v-t" data-lines>Vista o seu Ministério</h1>
-        <p class="v-hero__lead" data-lines>Camisas com a arte de vocês, feitas uma a uma.</p>
+        <p class="v-hero__lead" data-lines>Camisas oversize com a arte de vocês, estampadas uma a uma.</p>
         <div class="v-hero__go">
           <a class="btn" href="#orcamento"><span class="pill__t" data-t="Pedir orçamento">Pedir orçamento</span></a>
           <a class="ul is-line" href="#como-funciona">Como funciona</a>
         </div>
       </div>
-      <p class="v-hero__dica" aria-hidden="true">Arraste para girar</p>
+      <div class="v-hero__peca">
+        <div class="v-hero__3d" data-camisa aria-hidden="true">
+          <img class="v-sem3d" src="/img/peca/jesus-esta-voltando-preta-modelo-costas-800.webp" alt="" width="800" height="1000" loading="lazy" />
+        </div>
+        <div class="v-cores" role="group" aria-label="Cores da camisa">
+          <p class="v-cores__n"><b data-cor-nome>Preto</b><span>11 cores</span></p>
+          <ul>
+          <li><button class="v-cor" type="button" style="--c:#e4d5b7" data-cor="#e4d5b7" data-nome="Bege" aria-pressed="false"><span class="sr-only">Bege</span></button></li>
+          <li><button class="v-cor" type="button" style="--c:#1f2a54" data-cor="#1f2a54" data-nome="Azul-marinho" aria-pressed="false"><span class="sr-only">Azul-marinho</span></button></li>
+          <li><button class="v-cor" type="button" style="--c:#6e1f2a" data-cor="#6e1f2a" data-nome="Vinho" aria-pressed="false"><span class="sr-only">Vinho</span></button></li>
+          <li><button class="v-cor" type="button" style="--c:#ffffff" data-cor="#ffffff" data-nome="Branco" aria-pressed="false"><span class="sr-only">Branco</span></button></li>
+          <li><button class="v-cor" type="button" style="--c:#9aa0a6" data-cor="#9aa0a6" data-nome="Cinza" aria-pressed="false"><span class="sr-only">Cinza</span></button></li>
+          <li><button class="v-cor" type="button" style="--c:#6b4a32" data-cor="#6b4a32" data-nome="Marrom" aria-pressed="false"><span class="sr-only">Marrom</span></button></li>
+          <li><button class="v-cor" type="button" style="--c:#f2ede3" data-cor="#f2ede3" data-nome="Off-white" aria-pressed="false"><span class="sr-only">Off-white</span></button></li>
+          <li><button class="v-cor" type="button" style="--c:#111111" data-cor="#111111" data-nome="Preto" aria-pressed="true"><span class="sr-only">Preto</span></button></li>
+          <li><button class="v-cor" type="button" style="--c:#e9a1b6" data-cor="#e9a1b6" data-nome="Rosa" aria-pressed="false"><span class="sr-only">Rosa</span></button></li>
+          <li><button class="v-cor" type="button" style="--c:#5b2e86" data-cor="#5b2e86" data-nome="Roxo" aria-pressed="false"><span class="sr-only">Roxo</span></button></li>
+          <li><button class="v-cor" type="button" style="--c:#4b5b32" data-cor="#4b5b32" data-nome="Verde-musgo" aria-pressed="false"><span class="sr-only">Verde-musgo</span></button></li>
+          </ul>
+        </div>
+        <p class="v-hero__dica" aria-hidden="true">Arraste para girar</p>
+      </div>
+    </section>
+
+    <section class="v-ess" id="essencial" aria-labelledby="v-et">
+      <h2 class="v-ess__t" id="v-et">O essencial</h2>
+      <dl class="v-ess__l">
+        <div class="v-ess__i" data-tilt><dt>Pedido mínimo</dt><dd><b>20</b><span>camisas</span></dd></div>
+        <div class="v-ess__i" data-tilt><dt>Produção</dt><dd><b>20 a 25</b><span>dias</span></dd></div>
+        <div class="v-ess__i" data-tilt><dt>Criação da arte</dt><dd><b>R$&nbsp;150</b><span>com duas correções</span></dd></div>
+        <div class="v-ess__i" data-tilt><dt>Arte pronta</dt><dd><b>Vai como está</b><span>estampamos do jeito que vocês mandarem, sem correções</span></dd></div>
+        <div class="v-ess__i" data-tilt><dt>Pagamento</dt><dd><b>Pix ou cartão</b><span>crédito ou débito, pelo Mercado Pago</span></dd></div>
+        <div class="v-ess__i" data-tilt><dt>Entrega</dt><dd><b>Melhor Envio</b><span>a gente envia até vocês</span></dd></div>
+      </dl>
     </section>
 
     <section class="v-passos" id="como-funciona" aria-labelledby="v-pt">
-      <div class="v-passos__3d" data-vitrine="giro" aria-hidden="true">
-        <img class="v-sem3d" src="/img/grade/jesus-esta-voltando-preta-costas.webp" alt="" width="720" height="900" loading="lazy" />
-      </div>
-      <div class="v-passos__txt">
+      <div class="v-cab">
         <h2 class="v-h2" id="v-pt" data-lines>Como funciona</h2>
-        <p class="v-sub" data-lines>Quatro passos, tudo pelo WhatsApp.</p>
-        <ol class="v-passos__l">
-          <li><span class="v-n">01</span><h3>Conta pra gente</h3><p>Para quem são as camisas, quantas e para quando.</p></li>
-          <li><span class="v-n">02</span><h3>A arte</h3><p>Mandem a de vocês, ou a gente cria (com valor à parte).</p></li>
-          <li><span class="v-n">03</span><h3>Aprovação</h3><p>Vocês veem o mockup antes. Duas correções incluídas.</p></li>
-          <li><span class="v-n">04</span><h3>Produção</h3><p>Estampa em DTF, prensada aqui, camisa por camisa. A entrega a gente combina.</p></li>
-        </ol>
+        <p class="v-sub">Quatro passos, tudo pelo WhatsApp.</p>
       </div>
+      <ol class="v-passos__l">
+        <li><span class="v-n">01</span><h3>Pedido</h3><p>Contem para quem são, quantas camisas (a partir de 20) e as cores.</p></li>
+        <li><span class="v-n">02</span><h3>Arte</h3><p>Mandem a arte pronta ou a gente cria por <b>R$&nbsp;150</b>, com duas correções.</p></li>
+        <li><span class="v-n">03</span><h3>Pagamento</h3><p>Pix, crédito ou débito, pelo <b>Mercado Pago</b>.</p></li>
+        <li><span class="v-n">04</span><h3>Produção e entrega</h3><p>Estampa em DTF, de <b>20 a 25 dias</b>. Enviamos pelo <b>Melhor Envio</b>.</p></li>
+      </ol>
     </section>
 
-    <section class="v-fatos" aria-label="A camisa">
-      <ul>
-        <li class="v-fato" data-tilt><b>2</b><span>correções incluídas na arte</span></li>
-        <li class="v-fato" data-tilt><b>DTF</b><span>na frente, nas costas ou nos dois</span></li>
-        <li class="v-fato" data-tilt><b>100%</b><span>algodão, fio 30.1, 160 g/m²</span></li>
-        <li class="v-fato" data-tilt><b>P–G1</b><span>cinco tamanhos, modelagem oversize</span></li>
-      </ul>
+    <section class="v-camisa" id="a-camisa" aria-labelledby="v-ct">
+      <figure class="v-camisa__fotos">
+        <img src="/img/peca/frutos-do-espirito-preta-modelo-costas-800.webp" alt="Modelo de costas vestindo a camisa preta Frutos do Espírito" width="800" height="1000" loading="lazy" />
+        <img src="/img/peca/evangelho-branca-modelo-costas-800.webp" alt="Modelo de costas vestindo a camisa branca Evangelho" width="800" height="1000" loading="lazy" />
+        <figcaption>A mesma camisa da loja OverSoul (coleção Carta Viva). No Vista o seu Ministério, a arte é a de vocês.</figcaption>
+      </figure>
+      <div class="v-camisa__txt">
+        <h2 class="v-h2" id="v-ct" data-lines>A camisa</h2>
+        <ul class="v-specs">
+          <li><b>Oversize</b><span>modelagem ampla</span></li>
+          <li><b>100% algodão</b><span>fio 30.1, 160 g/m²</span></li>
+          <li><b>P ao G1</b><span>cinco tamanhos</span></li>
+          <li><b>DTF</b><span>na frente, nas costas ou nos dois</span></li>
+          <li><b>11 cores</b><span class="v-specs__cores" aria-hidden="true"><i style="--c:#e4d5b7"></i><i style="--c:#1f2a54"></i><i style="--c:#6e1f2a"></i><i style="--c:#ffffff"></i><i style="--c:#9aa0a6"></i><i style="--c:#6b4a32"></i><i style="--c:#f2ede3"></i><i style="--c:#111111"></i><i style="--c:#e9a1b6"></i><i style="--c:#5b2e86"></i><i style="--c:#4b5b32"></i></span></li>
+        </ul>
+        <table class="v-medidas">
+          <caption>Medidas em centímetros, com a camisa esticada na mesa (podem variar 2 cm)</caption>
+          <thead><tr><th scope="col"><span class="sr-only">Medida</span></th><th scope="col">P</th><th scope="col">M</th><th scope="col">G</th><th scope="col">GG</th><th scope="col">G1</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Largura</th><td>49</td><td>52</td><td>55</td><td>58</td><td>61</td></tr>
+            <tr><th scope="row">Comprimento</th><td>68</td><td>70</td><td>72</td><td>74</td><td>77</td></tr>
+            <tr><th scope="row">Mangas</th><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section class="v-duvidas" id="duvidas" aria-labelledby="v-dt">
-      <h2 class="v-h2" id="v-dt" data-lines>Dúvidas rápidas</h2>
+      <div class="v-cab">
+        <h2 class="v-h2" id="v-dt" data-lines>Dúvidas</h2>
+      </div>
       <div class="v-acc">
         <details>
-          <summary>Que arquivo da arte devo mandar?<i aria-hidden="true"></i></summary>
-          <div class="v-acc__in"><p>PNG com fundo transparente ou vetor (PDF, SVG, AI ou EPS), em 300 dpi e com as fontes em curvas. Não tem a arte? A gente cria, com valor à parte.</p></div>
+          <summary>As duas correções valem para a arte pronta?<i aria-hidden="true"></i></summary>
+          <div class="v-acc__in"><p>Não. A arte pronta vai para a camisa do jeito que vocês mandarem. As duas correções fazem parte da criação da arte pela OverSoul (R$&nbsp;150).</p></div>
         </details>
         <details>
-          <summary>E se eu quiser mudar algo?<i aria-hidden="true"></i></summary>
-          <div class="v-acc__in"><p>Antes de produzir, vocês recebem o mockup e podem pedir duas correções sem custo.</p></div>
+          <summary>Que arquivo da arte devo mandar?<i aria-hidden="true"></i></summary>
+          <div class="v-acc__in"><p>PNG com fundo transparente ou vetor (PDF, SVG, AI ou EPS), em 300 dpi e com as fontes em curvas.</p></div>
         </details>
         <details>
           <summary>Como a camisa é feita?<i aria-hidden="true"></i></summary>
-          <div class="v-acc__in"><p>A arte é impressa em DTF, um filme especial, e prensada na camisa com calor. Camisa e filme vêm de fornecedores parceiros; a prensagem é feita aqui, uma por uma.</p></div>
+          <div class="v-acc__in"><p>A camisa e a estampa em DTF vêm de fornecedores parceiros, e a prensagem da arte é feita aqui, camisa por camisa.</p></div>
         </details>
         <details>
-          <summary>Quais são as medidas?<i aria-hidden="true"></i></summary>
-          <div class="v-acc__in">
-            <table class="v-medidas">
-              <caption>Em centímetros, com a camisa esticada na mesa (podem variar 2 cm)</caption>
-              <thead><tr><th scope="col"></th><th scope="col">P</th><th scope="col">M</th><th scope="col">G</th><th scope="col">GG</th><th scope="col">G1</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Largura</th><td>49</td><td>52</td><td>55</td><td>58</td><td>61</td></tr>
-                <tr><th scope="row">Comprimento</th><td>68</td><td>70</td><td>72</td><td>74</td><td>77</td></tr>
-                <tr><th scope="row">Mangas</th><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <summary>Como pago e como recebo?<i aria-hidden="true"></i></summary>
+          <div class="v-acc__in"><p>O pagamento é pelo Mercado Pago: Pix, crédito ou débito. A produção leva de 20 a 25 dias, e o envio é pelo Melhor Envio.</p></div>
         </details>
       </div>
     </section>
@@ -126,27 +160,42 @@
     <section class="v-orc" id="orcamento" aria-labelledby="v-ot">
       <div class="v-orc__head">
         <h2 class="v-h2" id="v-ot" data-lines>Peça seu orçamento</h2>
-        <p class="v-sub" data-lines>Responda o que souber. O resto a gente conversa no WhatsApp.</p>
-        <div class="v-msg" aria-hidden="true">
+        <p class="v-sub">Marque o que já sabe. O resto a gente conversa no WhatsApp.</p>
+        <div class="v-msg" aria-live="polite">
           <p class="v-msg__k">A mensagem que vai para o WhatsApp</p>
           <p class="v-msg__b"></p>
         </div>
       </div>
       <form class="v-form" novalidate>
         <fieldset class="v-q">
-          <legend>Quantas camisas, mais ou menos?</legend>
+          <legend>Quantas camisas? <span>(mínimo de 20)</span></legend>
           <div class="v-chips">
-            <label class="v-chip"><input type="radio" name="qtd" value="até 20 camisas" /><span>Até 20</span></label>
             <label class="v-chip"><input type="radio" name="qtd" value="de 20 a 50 camisas" /><span>20 a 50</span></label>
-            <label class="v-chip"><input type="radio" name="qtd" value="de 50 a 100 camisas" /><span>50 a 100</span></label>
+            <label class="v-chip"><input type="radio" name="qtd" value="de 51 a 100 camisas" /><span>51 a 100</span></label>
             <label class="v-chip"><input type="radio" name="qtd" value="mais de 100 camisas" /><span>Mais de 100</span></label>
           </div>
         </fieldset>
         <fieldset class="v-q">
-          <legend>Vocês já têm a arte?</legend>
+          <legend>E a arte?</legend>
           <div class="v-chips">
-            <label class="v-chip"><input type="radio" name="arte" value="já temos a arte" /><span>Sim, já temos</span></label>
-            <label class="v-chip"><input type="radio" name="arte" value="queremos que a OverSoul crie a arte" /><span>Queremos que criem</span></label>
+            <label class="v-chip"><input type="radio" name="arte" value="já temos a arte" /><span>Já temos a arte</span></label>
+            <label class="v-chip"><input type="radio" name="arte" value="queremos que a OverSoul crie a arte (R$ 150)" /><span>Queremos que criem (R$&nbsp;150)</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="v-q">
+          <legend>Cores <span data-cores-form>(opcional, pode marcar mais de uma)</span></legend>
+          <div class="v-cores__f">
+            <label class="v-cor v-cor--f" style="--c:#e4d5b7" title="Bege"><input type="checkbox" name="cor" value="Bege" /><span class="sr-only">Bege</span></label>
+            <label class="v-cor v-cor--f" style="--c:#1f2a54" title="Azul-marinho"><input type="checkbox" name="cor" value="Azul-marinho" /><span class="sr-only">Azul-marinho</span></label>
+            <label class="v-cor v-cor--f" style="--c:#6e1f2a" title="Vinho"><input type="checkbox" name="cor" value="Vinho" /><span class="sr-only">Vinho</span></label>
+            <label class="v-cor v-cor--f" style="--c:#ffffff" title="Branco"><input type="checkbox" name="cor" value="Branco" /><span class="sr-only">Branco</span></label>
+            <label class="v-cor v-cor--f" style="--c:#9aa0a6" title="Cinza"><input type="checkbox" name="cor" value="Cinza" /><span class="sr-only">Cinza</span></label>
+            <label class="v-cor v-cor--f" style="--c:#6b4a32" title="Marrom"><input type="checkbox" name="cor" value="Marrom" /><span class="sr-only">Marrom</span></label>
+            <label class="v-cor v-cor--f" style="--c:#f2ede3" title="Off-white"><input type="checkbox" name="cor" value="Off-white" /><span class="sr-only">Off-white</span></label>
+            <label class="v-cor v-cor--f" style="--c:#111111" title="Preto"><input type="checkbox" name="cor" value="Preto" /><span class="sr-only">Preto</span></label>
+            <label class="v-cor v-cor--f" style="--c:#e9a1b6" title="Rosa"><input type="checkbox" name="cor" value="Rosa" /><span class="sr-only">Rosa</span></label>
+            <label class="v-cor v-cor--f" style="--c:#5b2e86" title="Roxo"><input type="checkbox" name="cor" value="Roxo" /><span class="sr-only">Roxo</span></label>
+            <label class="v-cor v-cor--f" style="--c:#4b5b32" title="Verde-musgo"><input type="checkbox" name="cor" value="Verde-musgo" /><span class="sr-only">Verde-musgo</span></label>
           </div>
         </fieldset>
         <div class="v-q v-q--2">
