@@ -1,8 +1,8 @@
 # Site da OverSoul
 
 Loja da OverSoul: capa com duas fotos lado a lado, catálogo com compra rápida, uma página por camisa, sacola que
-fecha o pedido pelo WhatsApp e troca de página em quadrados. Feita com Vite, HTML, CSS e JavaScript puros, GSAP
-e Lenis (e three.js no 3D do Vista o seu Ministério). A estrutura veio do modelo "argila"; as cores, as fotos e os
+fecha o pedido pelo WhatsApp e troca de página em quadrados, mais a Central de ajuda e as políticas da loja. Feita
+com Vite, HTML, CSS e JavaScript puros, GSAP e Lenis. A estrutura veio do modelo "argila"; as cores, as fotos e os
 textos são os da OverSoul (`../loja`).
 
 No ar: https://lojaoversoul.com.br (site `lojaoversoul.com.br` na Hostinger)
@@ -24,7 +24,9 @@ npm run dev
 ```
 
 Abre em http://localhost:5173. O `npm run dev` e o `npm run build` rodam antes o `scripts/paginas.mjs`, que escreve a
-grade do catálogo e os painéis no `index.html` e uma página por camisa em `peca/<slug>/index.html`.
+grade do catálogo, a faixa de avisos, o rodapé e os painéis no `index.html` (e a faixa e o rodapé no Vista o seu
+Ministério), uma página por camisa em `peca/<slug>/index.html` e as páginas de ajuda e políticas em `ajuda/` e
+`politicas/<slug>/`. Essas pastas são geradas: não edite à mão.
 
 ## Gerar a versão final e publicar
 
@@ -46,10 +48,11 @@ hostinger up dist --domain lojaoversoul.com.br
 | o quê | onde |
 |---|---|
 | Camisas: nome, cor, versículo, preço, descrição, ficha, tamanhos | `LISTA`, `PRECO`, `DESC` e `ficha` em `src/data/pecas.js` |
-| WhatsApp dos pedidos | `WHATSAPP` em `src/data/pecas.js` e os links `wa.me` do rodapé no `index.html` |
+| WhatsApp dos pedidos | `WHATSAPP` em `src/data/pecas.js` (a faixa de avisos, o rodapé, o menu e as páginas de ajuda leem dele) |
 | Prazo, pedido e origem (coluna da direita da camisa) | `ENTREGA` em `src/data/pecas.js` |
-| Tabela de medidas e textos da ajuda | `MEDIDAS` e o bloco `panel--ajuda` em `scripts/paginas.mjs` |
-| Instagram | `INSTAGRAM` em `scripts/paginas.mjs` e os links do feed e do rodapé no `index.html` |
+| Central de ajuda e políticas (trocas, envio, privacidade, termos), a data "Atualizada em" e a tabela de medidas | `DOCS`, `DATA` e `MEDIDAS_TXT` em `scripts/docs.mjs` |
+| Faixa de avisos do alto, rodapé, menu e painel de ajuda | `aviso`, `rodape` e `paineis` em `scripts/paginas.mjs` |
+| Instagram | `INSTAGRAM` em `scripts/paginas.mjs` e os links do feed no `index.html` |
 | Textos da página inicial, título e descrição para o Google | `index.html` |
 | Cores | `src/styles/tokens.css` (o bege `--bg` é o mesmo do fundo das fotos: não mude um sem o outro) |
 | Fotos | `python3 scripts/imagens.py` lê `../loja/assets-source/` (camisa sozinha) e `fonte/` (com modelo) e grava `public/img/` (precisa de Pillow e numpy) |
@@ -72,30 +75,16 @@ Funcionam melhor quadradas ou verticais, com 1350 px de altura ou mais.
 ### Vista o seu Ministério
 
 Página própria em `lojaoversoul.com.br/vista-o-seu-ministerio/`, para igrejas, ministérios, eventos e empresas. É
-curta de propósito: no alto, uma vitrine 3D com cinco camisas da loja, uma de cada vez, cada uma na frente de um
-mini cenário sobre a sua mensagem (as miniaturas embaixo escolhem; sozinha, ela passa para a próxima a cada 7 s até
-alguém escolher ou arrastar); depois, "O essencial" numa faixa escura com os números que importam
+curta de propósito: no alto, as fotos de cinco camisas da loja passando uma depois da outra (a cada 4,5 s, só com a
+capa na tela; paradas com movimento reduzido); depois, "O essencial" numa faixa escura com os números que importam
 (pedido mínimo, prazo, valor da arte, arte pronta, pagamento e entrega), como funciona em quatro passos, a camisa
 (fotos reais, ficha e medidas), as dúvidas e um orçamento de poucos toques que abre o WhatsApp com a mensagem pronta.
-Os textos ficam em `vista-o-seu-ministerio/index.html`, o visual em `src/sections/ministerio.css`, o formulário e as
-animações em `src/ministerio.js`, e o 3D em `src/motion/cenarios3d.js` (three.js).
+Os textos ficam em `vista-o-seu-ministerio/index.html`, o visual em `src/sections/ministerio.css` e o formulário e as
+animações em `src/ministerio.js`.
 
-A vitrine usa as fotos originais das camisas (`public/img/peca/<slug>-costas.webp`), sem edição: o bege do fundo só
-fica transparente na hora de desenhar, e a sombra da foto vira sombra de verdade. Os cenários são ilhas flutuantes
-feitas no próprio código, com formas simples (sem modelo baixado e sem imagem gerada por IA):
-
-| camisa | cenário (`data-cena`) |
-|---|---|
-| Jesus Vive | `ressurreicao`: a cruz no monte com o sol nascendo, o túmulo vazio com a pedra removida, lírios |
-| Viver é Cristo | `espinhos`: a coroa de espinhos no alto, um campo florido, oliveiras e borboletas |
-| Frutos do Espírito | `frutos`: uma árvore com nove frutos, a pomba e um cesto |
-| Faith | `montanhas`: montanhas, uma delas fora do lugar, flutuando, e o grão de mostarda que brotou |
-| Jesus está voltando | `volta`: a coroa no céu, a luz entre as nuvens e a ampulheta |
-
-As camisas da vitrine são os botões `.v-vit__b` do `index.html` (`data-slug`, `data-cena`, `data-nome`, `data-tema`).
-Para pôr outra camisa num cenário que já existe, troque o `data-slug`; um cenário novo é uma função a mais em `CENAS`
-(`cenarios3d.js`). As cores ficam na lista de bolinhas `.v-cor` do formulário e na carta. Sem WebGL, a página mostra a
-foto da camisa escolhida; com movimento reduzido, um quadro parado, que só muda quando alguém escolhe outra camisa.
+As camisas da capa são as `<img class="v-vit__f">` do `index.html`, com o nome e a legenda em `data-nome` e
+`data-ref`: para trocar uma, troque a foto (`public/img/peca/<slug>-costas.webp`) e os dois textos. As cores ficam na
+lista de bolinhas `.v-cor` do formulário e na carta.
 
 O PDF A4 de cinco folhas (`public/vista-o-seu-ministerio/oversoul-vista-o-seu-ministerio.pdf`) é a carta completa, com
 os textos longos. Ele sai de outra página, `vista-o-seu-ministerio/carta.html` (visual em `src/sections/carta.css`,
@@ -115,6 +104,14 @@ node scripts/carta-pdf.mjs
 O script avisa se alguma folha passou do tamanho da página; ele grava o PDF em `public/` (e em `dist/`, se existir). A
 imagem que aparece quando o link é mandado no WhatsApp é `public/img/ministerio/og.jpg` (`OG` no `scripts/imagens.py`).
 
+### Ajuda e políticas
+
+A Central de ajuda (`/ajuda/`) e as quatro políticas (`/politicas/trocas-e-devolucoes/`, `envio-e-entrega/`,
+`privacidade/` e `termos-de-uso/`) saem dos textos de `scripts/docs.mjs`: cada página é uma entrada em `DOCS`, com o
+título, a frase de abertura e as seções (`[id, título, html]`; o `id` vira o endereço com `#`). Os textos usam só o que
+a OverSoul confirmou e o que a lei já garante (Código de Defesa do Consumidor e LGPD). Ao mudar um texto, mude também
+`DATA` ("Atualizada em"). Os links do rodapé, do menu e da faixa de avisos estão em `scripts/paginas.mjs`.
+
 ### Camisa nova
 
 As fotos em `../loja/assets-source/<camisa>/<cor>-frente.png` e `<cor>-verso.png` (1080 × 1350, fundo
@@ -130,6 +127,14 @@ As fotos em `../loja/assets-source/<camisa>/<cor>-frente.png` e `<cor>-verso.png
 - "A mensagem por trás da arte" de cada camisa (hoje todas têm o mesmo texto sobre tecido e modelagem).
 - Versículos de Jesus Vive, Venceu a Morte e Jesus Cristo, se existirem (os de Jesus está voltando, Marcos 13:32, e
   Faith, Mateus 17:20, vieram da própria estampa).
-- Política de troca, e-mail e horário de atendimento (ficaram de fora para não inventar).
+- Dados da empresa para o rodapé: razão social e CNPJ (ou nome e CPF), endereço físico e e-mail. O Decreto
+  7.962/2013 (art. 2) pede que a loja on-line mostre isso em lugar fácil de ver; hoje o rodapé só tem o WhatsApp.
+- Horário de atendimento.
+- Regras da loja que as políticas deixaram em aberto para não inventar: se troca de tamanho é aceita (e em quanto
+  tempo), quem paga o frete de uma troca que não é defeito, as formas de pagamento da loja (Pix, cartão, parcelas),
+  se a loja também envia pelo Melhor Envio (como no Vista o seu Ministério) e se tem retirada no Rio. Com isso, as
+  páginas `scripts/docs.mjs` ficam completas.
+- Uma leitura das políticas pela OverSoul (de preferência com um advogado ou contador) antes de tratá-las como
+  definitivas.
 - Logo em arquivo (SVG): hoje é o nome escrito na fonte do site.
 - Vista o seu Ministério: os nomes das 11 cores (os da página foram dados a partir da cartela).

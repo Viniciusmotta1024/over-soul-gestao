@@ -4,6 +4,7 @@ import './sections/nav.css';
 import './sections/cat.css';
 import './sections/paineis.css';
 import './sections/peca.css';
+import './sections/foot.css';
 
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';

@@ -1,12 +1,22 @@
-// Painéis sob a nav: sacola, busca, conta e ajuda. Botões com data-panel="<nome>" abrem e fecham; um por vez;
+// Painéis sob a nav: menu, sacola, busca e ajuda. Botões com data-panel="<nome>" abrem e fecham; um por vez;
 // fecham com Esc, clique fora ou quando o visitante volta a rolar. A busca filtra as peças pelo nome enquanto digita;
-// a conta só confirma o e-mail (o login fica para a loja de verdade); a ajuda abre já na parte pedida (data-ajuda).
+// a ajuda abre já na parte pedida (data-ajuda). O painel abre logo abaixo da nav, onde ela estiver: no alto da página
+// ela ainda está abaixo da faixa de avisos.
 export function paineis({ lenis } = {}) {
   const html = document.documentElement;
   const panels = new Map([...document.querySelectorAll('.panel')].map((p) => [p.dataset.name, p]));
+  const bar = document.querySelector('.nav, .pnav');
   let open = null, y0 = 0;
 
+  function place(p) {
+    if (!bar || !p) return;
+    const top = Math.round(Math.max(0, bar.getBoundingClientRect().bottom)) + 6;
+    p.style.top = `${top}px`;
+    p.style.maxHeight = `calc(100svh - ${top + 18}px)`;
+  }
+
   function set(name) {
+    if (name) place(panels.get(name));
     open = name;
     panels.forEach((p, n) => {
       p.classList.toggle('is-open', n === name);

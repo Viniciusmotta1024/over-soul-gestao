@@ -1,4 +1,6 @@
 node_modules
 dist
-# gerado por scripts/paginas.mjs no dev e no build
+# gerados por scripts/paginas.mjs no dev e no build
 /peca/
+/ajuda/
+/politicas/

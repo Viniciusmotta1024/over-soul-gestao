@@ -23,6 +23,10 @@ a estrutura, o motion e as regras de qualidade. O que mudou para a OverSoul:
 - **Peças**: cada cor de uma estampa é uma peça (`is-the-same-preta`, `is-the-same-branca`), com `nome` e `cor`
   separados e `ref` (versículo) opcional. Tamanhos P, M, G, GG e G1. Preço R$ 89,90.
 - **Pedido**: a sacola manda o pedido para o WhatsApp `WHATSAPP` (`src/data/pecas.js`). Não há pagamento no site.
+- **Faixa de avisos, rodapé e políticas**: a faixa escura do alto (`.aviso`), o rodapé (`.rod`) e o menu saem de
+  `scripts/paginas.mjs` para todas as páginas; a nav é `sticky` logo abaixo da faixa (margem negativa da própria
+  altura, então a capa ainda passa por baixo dela). A Central de ajuda e as políticas são geradas de
+  `scripts/docs.mjs`: só fatos confirmados pela OverSoul e o que a lei garante.
 - **Nada inventado**: preço, versículo, prazo, política de troca e contato só entram se a OverSoul confirmar.
   O que falta está no fim do `README.md`.
 

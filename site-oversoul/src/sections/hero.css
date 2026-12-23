@@ -1,6 +1,6 @@
 /* 01 Hero: díptico. As fotos têm 10% de sobra na altura (2,5% em cima) para o parallax (hero.js) */
 .hero {
-  position: relative; height: 100svh; min-height: 520px;
+  position: relative; height: calc(100svh - var(--aviso-h)); min-height: 520px;
   display: grid; grid-template-columns: 1fr 1fr;
   background: var(--wall); overflow: hidden;
 }

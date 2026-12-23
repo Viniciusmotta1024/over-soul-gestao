@@ -21,6 +21,7 @@
   --gut: clamp(16px, 2.6vw, 40px);
   --col-gap: clamp(10px, 1.5vw, 24px);
   --nav-h: clamp(60px, 5.4vw, 78px);
+  --aviso-h: 34px;    /* a faixa de avisos do alto (foot.css) */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.32, 0, 0.67, 0);
 }

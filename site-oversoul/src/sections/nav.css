@@ -1,6 +1,8 @@
-/* nav do início: sem fundo e clara sobre o hero; no primeiro scroll, barra fixa com fio (nav.js: html.nav-solid) */
+/* nav do início: sem fundo e clara sobre o hero; no primeiro scroll, barra fixa com fio (nav.js: html.nav-solid).
+   Fica logo abaixo da faixa de avisos (foot.css) e, rolando, prende no alto: é sticky e não ocupa lugar (margem
+   negativa da própria altura), então o hero continua passando por baixo dela como antes. */
 .nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  position: sticky; top: 0; z-index: 50; margin-bottom: calc(-1 * var(--nav-h));
   height: var(--nav-h); padding: 0 var(--gut);
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
   color: var(--on-hero);
@@ -11,7 +13,7 @@ html.is-loading .nav, html.is-intro .nav { color: var(--fg); }
 html.is-loading .nav { z-index: 95; }
 html.panel-open .nav { color: var(--fg); background: rgb(var(--bg-rgb) / 0.96); }
 
-.nav__links { display: flex; gap: clamp(18px, 1.9vw, 30px); font-size: 14px; }
+.nav__links { display: flex; gap: clamp(18px, 1.9vw, 30px); font-size: 14px; white-space: nowrap; }
 .nav__a.is-on { font-weight: 500; }
 
 .brand { justify-self: center; display: block; font-size: clamp(30px, 2.75vw, 42px); line-height: 1; }
@@ -20,11 +22,36 @@ html.panel-open .nav { color: var(--fg); background: rgb(var(--bg-rgb) / 0.96); 
 
 .nav__icons { justify-self: end; display: flex; align-items: center; gap: clamp(14px, 1.4vw, 22px); }
 .nav__i { display: flex; align-items: center; gap: 6px; height: 40px; }
-.nav__i svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+.nav__i svg, .pnav__bag svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
 .nav__count { font-weight: 400; font-size: 14px; display: inline-block; min-width: 0.7em; }
+/* menu (painel com as páginas e as políticas): só quando os links não cabem */
+.nav__menu { display: none; }
 
+/* nav das peças e das páginas de ajuda: barra cor da página, sempre */
+.pnav {
+  position: sticky; top: 0; z-index: 50; margin-bottom: calc(-1 * var(--nav-h));
+  height: var(--nav-h); padding: 0 var(--gut);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  background: var(--bg); box-shadow: 0 1px 0 var(--rule); font-size: 14px;
+}
+.pnav__links { display: flex; gap: clamp(18px, 1.9vw, 30px); white-space: nowrap; }
+.pnav__links [aria-current] { font-weight: 500; }
+.pnav__right { justify-self: end; display: flex; align-items: center; gap: clamp(14px, 1.6vw, 26px); white-space: nowrap; }
+.pnav__bag { display: flex; align-items: center; gap: 5px; height: 40px; }
+.pnav__bag svg { display: none; }
+
+@media (max-width: 1000px) {
+  .nav__x--largo, .pnav__largo { display: none; }
+  .nav__menu { display: flex; }
+}
 @media (max-width: 760px) {
   .nav { grid-template-columns: 1fr auto; }
   .nav__links { display: none; }
   .brand { justify-self: start; }
+
+  .pnav { grid-template-columns: 1fr auto; }
+  .pnav .brand { grid-column: 1; grid-row: 1; justify-self: start; }
+  .pnav__links, .pnav__bag span { display: none; }
+  .pnav__right { grid-column: 2; grid-row: 1; }
+  .pnav__bag svg { display: block; }
 }

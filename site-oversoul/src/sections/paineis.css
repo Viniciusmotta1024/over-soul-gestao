@@ -40,3 +40,13 @@
 .panel--ajuda th, .panel--ajuda td { padding: 7px 0; border-bottom: 1px solid var(--rule); font-weight: 400; text-align: right; }
 .panel--ajuda th:first-child { text-align: left; color: var(--dim); }
 .panel--ajuda thead th { color: var(--dim); }
+
+/* menu: as páginas e as políticas, quando os links da nav não cabem */
+.menu__l { display: grid; }
+.menu__l a { display: flex; flex-direction: column; gap: 3px; padding: 12px 0; border-top: 1px solid var(--rule); font-weight: 300; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; }
+.menu__l a:first-child { padding-top: 2px; border-top: 0; }
+.menu__l a .dim { font-weight: 400; font-size: 13px; letter-spacing: 0; }
+.menu__k { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 13px; }
+.menu__s { display: grid; gap: 8px; margin-top: 10px; }
+.menu__wa { margin-top: 22px; }
+.panel__mais { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--rule); }
