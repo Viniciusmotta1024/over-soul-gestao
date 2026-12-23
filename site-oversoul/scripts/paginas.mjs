@@ -196,7 +196,7 @@ ${recs(p, i).map(card).join('\n')}
 
   <footer class="pfoot dim">
     <p>${MARCA} © 2026 · Mais que uma roupa, uma mensagem.</p>
-    <p><a class="ul" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">Falar no WhatsApp</a></p>
+    <p class="pfoot__links"><a class="ul" href="/vista-o-seu-ministerio/" data-troca>Vista o seu Ministério</a><a class="ul" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">Falar no WhatsApp</a></p>
   </footer>
 
   <!-- celular: tamanho e "Adicionar" numa barra fixa embaixo -->
