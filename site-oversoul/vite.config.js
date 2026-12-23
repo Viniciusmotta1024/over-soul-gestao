@@ -14,8 +14,8 @@ const input = {
 export default defineConfig({
   build: {
     rolldownOptions: { input },
-    // o three.js da vitrine 3D (motion/vitrine3d.js) é um pedaço só, de ~540 kB (~135 kB com gzip), que a página do
+    // o three.js da vitrine 3D (motion/cenarios3d.js) é um pedaço só, de ~620 kB (~160 kB com gzip), que a página do
     // Vista o seu Ministério carrega depois do texto
-    chunkSizeWarningLimit: 600,
+    chunkSizeWarningLimit: 680,
   },
 });

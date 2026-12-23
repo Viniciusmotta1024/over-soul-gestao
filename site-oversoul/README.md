@@ -72,15 +72,30 @@ Funcionam melhor quadradas ou verticais, com 1350 px de altura ou mais.
 ### Vista o seu Ministério
 
 Página própria em `lojaoversoul.com.br/vista-o-seu-ministerio/`, para igrejas, ministérios, eventos e empresas. É
-curta de propósito: no alto, uma camisa 3D lisa que balança, gira quando arrastada e troca entre as 11 cores
-disponíveis (as bolinhas ao lado escolhem a cor); depois, "O essencial" numa faixa escura com os números que importam
+curta de propósito: no alto, uma vitrine 3D com cinco camisas da loja, uma de cada vez, cada uma na frente de um
+mini cenário sobre a sua mensagem (as miniaturas embaixo escolhem; sozinha, ela passa para a próxima a cada 7 s até
+alguém escolher ou arrastar); depois, "O essencial" numa faixa escura com os números que importam
 (pedido mínimo, prazo, valor da arte, arte pronta, pagamento e entrega), como funciona em quatro passos, a camisa
 (fotos reais, ficha e medidas), as dúvidas e um orçamento de poucos toques que abre o WhatsApp com a mensagem pronta.
 Os textos ficam em `vista-o-seu-ministerio/index.html`, o visual em `src/sections/ministerio.css`, o formulário e as
-animações em `src/ministerio.js`, e o 3D em `src/motion/camisa3d.js` (three.js e delaunator). A camisa 3D é desenhada
-no código, sem estampa e sem foto: a forma sai de um contorno, inflado por uma equação de Poisson, e o tecido é um
-material de malha. As cores ficam na lista de bolinhas `.v-cor` (`data-cor`, `data-nome`) do `index.html`, no
-formulário e na carta. Sem WebGL, a página mostra uma foto real parada; com movimento reduzido, um quadro parado.
+animações em `src/ministerio.js`, e o 3D em `src/motion/cenarios3d.js` (three.js).
+
+A vitrine usa as fotos originais das camisas (`public/img/peca/<slug>-costas.webp`), sem edição: o bege do fundo só
+fica transparente na hora de desenhar, e a sombra da foto vira sombra de verdade. Os cenários são ilhas flutuantes
+feitas no próprio código, com formas simples (sem modelo baixado e sem imagem gerada por IA):
+
+| camisa | cenário (`data-cena`) |
+|---|---|
+| Jesus Vive | `ressurreicao`: a cruz no monte com o sol nascendo, o túmulo vazio com a pedra removida, lírios |
+| Viver é Cristo | `espinhos`: a coroa de espinhos no alto, um campo florido, oliveiras e borboletas |
+| Frutos do Espírito | `frutos`: uma árvore com nove frutos, a pomba e um cesto |
+| Faith | `montanhas`: montanhas, uma delas fora do lugar, flutuando, e o grão de mostarda que brotou |
+| Jesus está voltando | `volta`: a coroa no céu, a luz entre as nuvens e a ampulheta |
+
+As camisas da vitrine são os botões `.v-vit__b` do `index.html` (`data-slug`, `data-cena`, `data-nome`, `data-tema`).
+Para pôr outra camisa num cenário que já existe, troque o `data-slug`; um cenário novo é uma função a mais em `CENAS`
+(`cenarios3d.js`). As cores ficam na lista de bolinhas `.v-cor` do formulário e na carta. Sem WebGL, a página mostra a
+foto da camisa escolhida; com movimento reduzido, um quadro parado, que só muda quando alguém escolhe outra camisa.
 
 O PDF A4 de cinco folhas (`public/vista-o-seu-ministerio/oversoul-vista-o-seu-ministerio.pdf`) é a carta completa, com
 os textos longos. Ele sai de outra página, `vista-o-seu-ministerio/carta.html` (visual em `src/sections/carta.css`,

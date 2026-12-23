@@ -1,6 +1,6 @@
 /* Vista o seu Ministério (/vista-o-seu-ministerio/): a página do serviço para igrejas, ministérios e eventos.
    Hierarquia em três níveis: títulos e números em 500 (o que importa), texto em 400 na cor cheia, rótulos em cinza.
-   A capa tem a camisa 3D (motion/camisa3d.js) nas 11 cores; logo abaixo, a faixa escura com o essencial (mínimo,
+   A capa é uma vitrine 3D (motion/cenarios3d.js): cinco camisas da loja, cada uma num cenário; logo abaixo, a faixa escura com o essencial (mínimo,
    prazo, arte, pagamento, entrega). O PDF da carta sai de outra página (carta.html, carta.css). */
 
 /* ---------- nav ---------- */
@@ -57,11 +57,11 @@ b { font-weight: 500; }
 .v-hero__go .btn { height: 56px; padding: 0 30px; font-size: 15px; font-weight: 500; }
 
 .v-hero__peca { position: relative; display: flex; flex-direction: column; min-height: 0; padding-bottom: clamp(18px, 3svh, 36px); }
-.v-hero__3d { position: relative; flex: 1; min-height: 0; }
+.v-hero__3d { position: relative; flex: 1; min-height: 0; touch-action: pan-y; }
 .v-hero__3d canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; -webkit-tap-highlight-color: transparent; }
 .v-hero__3d.is-drag canvas { cursor: grabbing; }
 .v-sem3d { display: none; }
-html.no-3d .v-sem3d { display: block; position: absolute; inset: 4% 8% 0; width: 84%; height: 96%; object-fit: contain; object-position: bottom; }
+html.no-3d .v-sem3d { display: block; position: absolute; inset: 2% 6% 0; width: 88%; height: 98%; object-fit: contain; object-position: bottom; }
 .v-hero__dica {
   position: absolute; top: clamp(14px, 3svh, 30px); right: 0;
   font-size: 12px; color: var(--dim); opacity: 0; transition: opacity 1.2s var(--ease-out) 1.6s; pointer-events: none;
@@ -69,12 +69,35 @@ html.no-3d .v-sem3d { display: block; position: absolute; inset: 4% 8% 0; width:
 .v-hero__peca:has(.is-3d) .v-hero__dica { opacity: 1; }
 @media (hover: none) { .v-hero__dica { display: none; } }
 
-/* as cores */
-.v-cores { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.v-cores__n { display: flex; align-items: baseline; gap: 10px; font-size: 15px; }
-.v-cores__n b { min-width: 6.5em; text-align: right; }
-.v-cores__n span { color: var(--dim); font-size: 13px; }
-.v-cores ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+/* as camisas da vitrine: o nome, a mensagem e as miniaturas (o anel conta o tempo até a próxima) */
+.v-vit { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.v-vit__n { display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 2.6em; text-align: center; }
+.v-vit__n b { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; }
+.v-vit__n span { color: var(--dim); font-size: 13px; }
+.v-vit__l { display: flex; justify-content: center; gap: 10px; }
+.v-vit__b {
+  position: relative; display: block; width: 58px; height: 58px; border-radius: 16px; cursor: pointer;
+  background: var(--bg); box-shadow: inset 0 0 0 1px rgb(var(--fg-rgb) / 0.12);
+  transition: transform 0.45s var(--ease-out);
+}
+.v-vit__b img {
+  position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit;
+  object-fit: cover; object-position: 50% 48%; transform: scale(1.5); pointer-events: none;
+  clip-path: inset(0 round 11px);
+}
+.v-vit__b::after {
+  content: ''; position: absolute; inset: -5px; border-radius: 21px; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(var(--fg) calc(var(--p) * 1turn), rgb(var(--fg-rgb) / 0.18) 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transform: scale(0.88);
+  transition: opacity 0.35s var(--ease-out), transform 0.45s var(--ease-out);
+}
+.v-vit__b:hover { transform: translateY(-2px); }
+.v-vit__b[aria-pressed='true']::after { opacity: 1; transform: scale(1); }
+.v-vit__b:focus-visible { outline: none; }
+.v-vit__b:focus-visible::after { opacity: 1; transform: scale(1); }
+
 .v-cor {
   position: relative; display: block; width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
   background: var(--c); box-shadow: inset 0 0 0 1px rgb(var(--fg-rgb) / 0.16);
@@ -257,8 +280,13 @@ html.no-3d .v-sem3d { display: block; position: absolute; inset: 4% 8% 0; width:
   .v-hero__lead { font-size: 18px; }
   .v-hero__go { gap: 22px; }
   .v-hero__go .btn { height: 52px; padding: 0 24px; }
-  .v-hero__peca { height: 52svh; min-height: 400px; max-height: 560px; margin-top: 4px; }
+  .v-hero__peca { height: 66svh; min-height: 480px; max-height: 640px; margin-top: 4px; }
   .v-cor { width: 26px; height: 26px; }
+  .v-vit { gap: 12px; }
+  .v-vit__l { gap: 8px; }
+  .v-vit__b { width: 50px; height: 50px; border-radius: 14px; }
+  .v-vit__b::after { border-radius: 19px; }
+  .v-vit__n b { font-size: 16px; }
   .v-ess { margin-left: 8px; margin-right: 8px; padding: 30px 18px 18px; }
   .v-ess__l { gap: 10px; }
   .v-ess__i { min-height: 0; justify-content: flex-start; gap: 22px; padding: 16px; }

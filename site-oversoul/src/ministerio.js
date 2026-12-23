@@ -1,6 +1,7 @@
 // Vista o seu Ministério (vista-o-seu-ministerio/index.html): a página do serviço para igrejas, ministérios e eventos.
-// Usa a troca de página, o Lenis, a barra de rolagem e a entrada dos títulos da loja; a camisa 3D (motion/camisa3d.js,
-// three.js) chega depois do texto, num import à parte, e troca de cor pelas bolinhas (sozinha, até alguém escolher).
+// Usa a troca de página, o Lenis, a barra de rolagem e a entrada dos títulos da loja; a vitrine da capa
+// (motion/cenarios3d.js, three.js) chega depois do texto, num import à parte: cinco camisas da loja, cada uma na frente
+// de um cenário 3D sobre a sua mensagem, passando sozinhas até alguém escolher uma pelas miniaturas.
 // O orçamento monta a mensagem e abre o WhatsApp. O PDF da carta sai de outra página (carta.html, scripts/carta-pdf.mjs).
 import './styles/tokens.css';
 import './styles/base.css';
@@ -108,42 +109,53 @@ fonts.then(() => {
     });
   });
 
-  // camisa 3D: three.js só depois do texto
-  const elCamisa = document.querySelector('[data-camisa]');
-  const nomeCor = document.querySelector('[data-cor-nome]');
-  const bolinhas = [...document.querySelectorAll('.v-cores .v-cor')];
-  let camisa = null;
-  let roda = null; // troca sozinha de cor até alguém escolher
-  const escolhe = (btn) => {
-    bolinhas.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    nomeCor.textContent = btn.dataset.nome;
-    camisa?.setCor(btn.dataset.cor);
+  // vitrine: as camisas da loja, cada uma no seu cenário 3D (three.js só depois do texto)
+  const elVit = document.querySelector('[data-vitrine]');
+  const semTres = elVit.querySelector('.v-sem3d');
+  const legenda = document.querySelector('.v-vit__n');
+  const nomeVit = legenda.querySelector('[data-vit-nome]');
+  const temaVit = legenda.querySelector('[data-vit-tema]');
+  const botoes = [...document.querySelectorAll('.v-vit__b')];
+  const pecasVit = botoes.map((b) => ({ cena: b.dataset.cena, foto: `/img/peca/${b.dataset.slug}-costas.webp` }));
+  let vit = null;
+  let atual = Math.max(0, botoes.findIndex((b) => b.getAttribute('aria-pressed') === 'true'));
+  let roda = null; // passa sozinha para a próxima camisa até alguém escolher uma
+  const escolhe = (i) => {
+    atual = i;
+    botoes.forEach((b, k) => { b.setAttribute('aria-pressed', String(k === i)); gsap.set(b, { '--p': 0 }); });
+    nomeVit.textContent = botoes[i].dataset.nome;
+    temaVit.textContent = botoes[i].dataset.tema;
+    if (!reduced) gsap.fromTo(legenda, { y: 8, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9, delay: 0.35, ease: 'expo.out' });
+    if (vit) vit.mostra(i); else semTres.src = pecasVit[i].foto;
   };
-  bolinhas.forEach((btn) => btn.addEventListener('click', () => {
-    if (roda) { roda.kill(); roda = null; }
-    escolhe(btn);
-  }));
-  const inicial = bolinhas.find((b) => b.getAttribute('aria-pressed') === 'true') || bolinhas[0];
-
-  import('./motion/camisa3d.js').then(({ camisa3d }) => {
-    camisa = camisa3d(elCamisa, {
-      cor: inicial.dataset.cor, reduced, lenis,
-      onReady: () => elCamisa.classList.add('is-3d'),
+  const gira = () => {
+    roda?.kill();
+    roda = gsap.fromTo(botoes[atual], { '--p': 0 }, {
+      '--p': 1, duration: 7, ease: 'none',
+      onComplete: () => { escolhe((atual + 1) % botoes.length); gira(); },
     });
-    if (!camisa) { html.classList.add('no-3d'); return; }
+  };
+  const para = () => { roda?.kill(); roda = null; gsap.set(botoes[atual], { '--p': 0 }); };
+  botoes.forEach((b, i) => b.addEventListener('click', () => {
+    para();
+    legenda.setAttribute('aria-live', 'polite'); // anuncia a troca só quando é a pessoa que escolhe
+    if (i !== atual) escolhe(i);
+  }));
+
+  import('./motion/cenarios3d.js').then(({ cenarios3d }) => {
+    vit = cenarios3d(elVit, {
+      pecas: pecasVit, inicial: atual, reduced, lenis,
+      onReady: () => elVit.classList.add('is-3d'),
+      onArrasta: para,
+    });
+    if (!vit) { html.classList.add('no-3d'); return; }
+    if (import.meta.env.DEV) window.__vitrine = { mostra: escolhe, para };
     ScrollTrigger.create({
       trigger: '.v-hero', start: 'top top', end: 'bottom top',
-      onUpdate: (self) => camisa.setProgress(self.progress),
+      onUpdate: (self) => vit.setProgress(self.progress),
+      onToggle: (self) => { if (roda) self.isActive ? roda.resume() : roda.pause(); },
     });
-    if (!reduced) {
-      let i = bolinhas.indexOf(inicial);
-      const passo = () => {
-        i = (i + 1) % bolinhas.length;
-        escolhe(bolinhas[i]);
-        roda = gsap.delayedCall(2.6, passo);
-      };
-      roda = gsap.delayedCall(3.4, passo);
-    }
+    if (!reduced) gira();
   }).catch(() => html.classList.add('no-3d'));
 
   document.fonts.ready.then(() => ScrollTrigger.refresh());
