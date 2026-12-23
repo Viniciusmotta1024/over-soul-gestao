@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="pt-BR" class="pg-min">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Vista o seu Ministério · OverSoul</title>
-  <meta name="description" content="Camisas personalizadas para igrejas, ministérios, eventos e empresas, com estampa em DTF. Como funciona, a arte, a camisa e o que precisamos para o seu orçamento." />
+  <meta name="description" content="Camisas com a arte da sua igreja, do seu ministério ou do seu evento, com estampa em DTF. Peça o orçamento pelo WhatsApp." />
   <meta name="theme-color" content="#e8dfcb" />
   <meta property="og:title" content="Vista o seu Ministério · OverSoul" />
-  <meta property="og:description" content="Camisas personalizadas para igrejas, ministérios, eventos e empresas. Mais que uma roupa, uma mensagem: a de vocês." />
+  <meta property="og:description" content="Camisas com a arte da sua igreja, do seu ministério ou do seu evento. Mais que uma roupa, uma mensagem: a de vocês." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:url" content="https://lojaoversoul.com.br/vista-o-seu-ministerio/" />
@@ -28,269 +28,148 @@
       setTimeout(function () { if (!window.__booted) d.classList.remove('js-motion', 'is-booting'); }, 5000);
     })();
   </script>
-  <style>html.is-troca::after { content: ''; position: fixed; inset: 0; z-index: 300; background: #e8dfcb; } html.js-motion { background: #e8dfcb; } .is-booting *, .is-booting *::before, .is-booting *::after { transition: none !important; } .js-motion:not(.motion-ready) body > * { visibility: hidden; } @media print { .js-motion:not(.motion-ready) body > * { visibility: visible; } }</style>
+  <style>html.is-troca::after { content: ''; position: fixed; inset: 0; z-index: 300; background: #e8dfcb; } html.js-motion { background: #e8dfcb; } .is-booting *, .is-booting *::before, .is-booting *::after { transition: none !important; } .js-motion:not(.motion-ready) body > * { visibility: hidden; }</style>
   <script type="module" src="/src/ministerio.js"></script>
 </head>
 <body>
-  <header class="mnav">
-    <nav class="mnav__l" aria-label="Seções">
+  <header class="vnav">
+    <nav class="vnav__l" aria-label="Seções">
       <a class="ul" href="/" data-troca>Loja</a>
-      <a class="ul" href="#como-funciona">Como funciona</a>
-      <a class="ul" href="#orcamento">Orçamento</a>
+      <a class="ul vnav__so-largo" href="#como-funciona">Como funciona</a>
     </nav>
     <a class="brand" href="/" data-troca aria-label="OverSoul, início da loja"><span class="brand__in logo">OverSoul</span></a>
-    <div class="mnav__r">
-      <a class="ul" href="/vista-o-seu-ministerio/oversoul-vista-o-seu-ministerio.pdf" download>Baixar em PDF</a>
-      <a class="mnav__orc ul" href="#orcamento">Pedir orçamento</a>
+    <div class="vnav__r">
+      <a class="ul vnav__so-largo" href="/vista-o-seu-ministerio/oversoul-vista-o-seu-ministerio.pdf" download>Carta em PDF</a>
+      <a class="vnav__cta" href="#orcamento" aria-label="Pedir orçamento"><span class="pill__t vnav__longo" data-t="Pedir orçamento">Pedir orçamento</span><span class="pill__t vnav__curto" data-t="Orçamento" aria-hidden="true">Orçamento</span></a>
     </div>
   </header>
 
   <main>
-    <!-- Cada .folha é uma página A4 no PDF (@media print em ministerio.css); na tela, as seções seguem uma embaixo da outra -->
-    <div class="folha">
-      <p class="folha__topo" aria-hidden="true"><span class="logo">OverSoul</span><span>Carta de apresentação</span></p>
-
-      <section class="m-hero" id="topo" aria-labelledby="m-t">
-        <p class="m-hero__k dim">OverSoul · Carta de apresentação</p>
-        <div class="m-hero__row">
-          <h1 class="m-hero__t" id="m-t" data-lines>Vista o seu<br />Ministério</h1>
-          <p class="m-hero__lead" data-lines>Camisas personalizadas para igrejas, ministérios, eventos e empresas. Mais que uma roupa, uma mensagem: a de vocês.</p>
-        </div>
-        <ul class="m-hero__fotos" aria-label="Camisas da OverSoul com modelo">
-          <li><img data-foto src="/img/grade/faith-branca-modelo.webp" alt="Camisa Faith branca com modelo, costas" width="720" height="900" fetchpriority="high" decoding="async" /></li>
-          <li><img data-foto src="/img/grade/evangelho-branca-modelo.webp" alt="Camisa Evangelho branca com modelo, costas" width="720" height="900" decoding="async" /></li>
-          <li><img data-foto src="/img/grade/frutos-do-espirito-preta-modelo.webp" alt="Camisa Frutos do Espírito preta com modelo, costas" width="720" height="900" decoding="async" /></li>
-          <li><img data-foto src="/img/grade/jesus-esta-voltando-preta-modelo.webp" alt="Camisa Jesus está voltando preta com modelo, costas" width="720" height="900" decoding="async" /></li>
+    <section class="v-hero" id="topo" aria-labelledby="v-t">
+      <div class="v-hero__3d" data-vitrine="anel" aria-hidden="true">
+        <ul class="v-sem3d">
+          <li><img src="/img/grade/jesus-esta-voltando-preta-costas.webp" alt="" width="720" height="900" loading="lazy" /></li>
+          <li><img src="/img/grade/faith-branca-costas.webp" alt="" width="720" height="900" loading="lazy" /></li>
+          <li><img src="/img/grade/viver-e-cristo-verde-costas.webp" alt="" width="720" height="900" loading="lazy" /></li>
+          <li><img src="/img/grade/cristo-em-mim-azul-costas.webp" alt="" width="720" height="900" loading="lazy" /></li>
         </ul>
-      </section>
-
-      <section class="m-sec m-carta" id="carta" aria-label="Carta">
-        <p class="m-carta__k dim">Carta</p>
-        <div class="m-carta__txt">
-          <p>Olá,</p>
-          <p>Somos a OverSoul, uma marca cristã de roupas do Rio de Janeiro. Nascemos em 2025 com uma ideia simples: mais que uma roupa, uma mensagem. Cada camisa que fazemos leva uma palavra, para quem veste e para quem lê.</p>
-          <p>O Vista o seu Ministério leva esse cuidado para o seu grupo. Fazemos as camisas da sua igreja, do seu ministério, da sua conferência ou da sua empresa, com a arte que vocês já têm ou com uma arte que criamos junto com vocês.</p>
-          <p>Aqui você vê como funciona, do primeiro contato à entrega, e tudo o que precisamos para preparar o seu orçamento. Qualquer dúvida, é só chamar a gente no WhatsApp.</p>
-          <p class="m-carta__sign">Um abraço,<br />Equipe OverSoul</p>
+      </div>
+      <div class="v-hero__txt">
+        <p class="v-k" data-lines>OverSoul para igrejas, ministérios e eventos</p>
+        <h1 class="v-hero__t" id="v-t" data-lines>Vista o seu Ministério</h1>
+        <p class="v-hero__lead" data-lines>Camisas com a arte de vocês, feitas uma a uma.</p>
+        <div class="v-hero__go">
+          <a class="btn" href="#orcamento"><span class="pill__t" data-t="Pedir orçamento">Pedir orçamento</span></a>
+          <a class="ul is-line" href="#como-funciona">Como funciona</a>
         </div>
-      </section>
+      </div>
+      <p class="v-hero__dica" aria-hidden="true">Arraste para girar</p>
+    </section>
 
-      <p class="folha__pe" aria-hidden="true"><span>Vista o seu Ministério</span><span>lojaoversoul.com.br</span><span>1 / 5</span></p>
-    </div>
-
-    <div class="folha">
-      <p class="folha__topo" aria-hidden="true"><span class="logo">OverSoul</span><span>Vista o seu Ministério</span></p>
-
-      <section class="m-sec" id="como-funciona" aria-labelledby="passos-t">
-        <div class="m-head">
-          <h2 class="m-h2" id="passos-t" data-lines>Como funciona</h2>
-          <p class="m-head__note dim">Do primeiro contato à entrega.</p>
-        </div>
-        <ol class="m-passos">
-          <li class="m-passo"><span class="m-passo__n dim">01</span><h3 class="m-passo__t">Conversa</h3><p class="m-passo__p dim">Vocês chamam a gente no WhatsApp e contam o que precisam: para quem são as camisas, quantas e para quando.</p></li>
-          <li class="m-passo"><span class="m-passo__n dim">02</span><h3 class="m-passo__t">Arte</h3><p class="m-passo__p dim">Vocês mandam a arte pronta ou pedem para a gente criar. A criação é cobrada à parte e já vem no orçamento.</p></li>
-          <li class="m-passo"><span class="m-passo__n dim">03</span><h3 class="m-passo__t">Orçamento</h3><p class="m-passo__p dim">Com a quantidade, os tamanhos, a cor da camisa e a arte definidos, mandamos o orçamento completo.</p></li>
-          <li class="m-passo"><span class="m-passo__n dim">04</span><h3 class="m-passo__t">Mockup e correções</h3><p class="m-passo__p dim">Antes de produzir, vocês veem a arte aplicada na camisa. Estão incluídas duas correções para deixar tudo certo.</p></li>
-          <li class="m-passo"><span class="m-passo__n dim">05</span><h3 class="m-passo__t">Produção</h3><p class="m-passo__p dim">Encomendamos as camisas e a impressão em DTF aos nossos fornecedores e prensamos a arte em cada peça.</p></li>
-          <li class="m-passo"><span class="m-passo__n dim">06</span><h3 class="m-passo__t">Entrega</h3><p class="m-passo__p dim">Com as camisas prontas, combinamos com vocês a entrega ou o envio.</p></li>
+    <section class="v-passos" id="como-funciona" aria-labelledby="v-pt">
+      <div class="v-passos__3d" data-vitrine="giro" aria-hidden="true">
+        <img class="v-sem3d" src="/img/grade/jesus-esta-voltando-preta-costas.webp" alt="" width="720" height="900" loading="lazy" />
+      </div>
+      <div class="v-passos__txt">
+        <h2 class="v-h2" id="v-pt" data-lines>Como funciona</h2>
+        <p class="v-sub" data-lines>Quatro passos, tudo pelo WhatsApp.</p>
+        <ol class="v-passos__l">
+          <li><span class="v-n">01</span><h3>Conta pra gente</h3><p>Para quem são as camisas, quantas e para quando.</p></li>
+          <li><span class="v-n">02</span><h3>A arte</h3><p>Mandem a de vocês, ou a gente cria (com valor à parte).</p></li>
+          <li><span class="v-n">03</span><h3>Aprovação</h3><p>Vocês veem o mockup antes. Duas correções incluídas.</p></li>
+          <li><span class="v-n">04</span><h3>Produção</h3><p>Estampa em DTF, prensada aqui, camisa por camisa. A entrega a gente combina.</p></li>
         </ol>
-      </section>
+      </div>
+    </section>
 
-      <section class="m-sec" id="arte" aria-labelledby="arte-t">
-        <div class="m-head">
-          <h2 class="m-h2" id="arte-t" data-lines>A arte</h2>
-          <p class="m-head__note dim">Pronta ou criada pela OverSoul.</p>
-        </div>
-        <div class="m-duas">
-          <div class="m-opcao">
-            <h3 class="m-h3">Vocês já têm a arte</h3>
-            <p>Mandem o arquivo pelo WhatsApp. A gente confere se ele está pronto para impressão e mostra como fica na camisa antes de produzir.</p>
-            <dl class="m-dl">
-              <div><dt class="dim">Formato</dt><dd>PNG com fundo transparente, ou vetor (PDF, SVG, AI ou EPS)</dd></div>
-              <div><dt class="dim">Resolução</dt><dd>300 dpi no tamanho em que a arte vai ser impressa</dd></div>
-              <div><dt class="dim">Textos</dt><dd>Fontes convertidas em curvas, ou os arquivos das fontes junto</dd></div>
-              <div><dt class="dim">Cores</dt><dd>Se a igreja tem cores oficiais, mandem os códigos</dd></div>
-            </dl>
-          </div>
-          <div class="m-opcao">
-            <h3 class="m-h3">A OverSoul cria a arte</h3>
-            <p>Contem a ideia e a gente desenvolve a arte com vocês. A criação é um serviço à parte, com o valor separado no orçamento.</p>
-            <dl class="m-dl">
-              <div><dt class="dim">Tema</dt><dd>O nome da igreja, do ministério ou do evento, e a mensagem</dd></div>
-              <div><dt class="dim">Versículo</dt><dd>Se a arte vai levar um, qual</dd></div>
-              <div><dt class="dim">Logo</dt><dd>O logo da igreja ou do evento, se tiver</dd></div>
-              <div><dt class="dim">Referências</dt><dd>Cores, fotos e artes de que vocês gostam</dd></div>
-            </dl>
-          </div>
-        </div>
-        <div class="m-correcao">
-          <p class="m-frase" data-lines>Duas correções incluídas.</p>
-          <p class="m-correcao__p">Nos dois casos, antes de produzir vocês recebem o mockup: a arte aplicada na camisa. Dá para pedir ajustes duas vezes, sem custo, até ficar do jeito certo.</p>
-        </div>
-      </section>
+    <section class="v-fatos" aria-label="A camisa">
+      <ul>
+        <li class="v-fato" data-tilt><b>2</b><span>correções incluídas na arte</span></li>
+        <li class="v-fato" data-tilt><b>DTF</b><span>na frente, nas costas ou nos dois</span></li>
+        <li class="v-fato" data-tilt><b>100%</b><span>algodão, fio 30.1, 160 g/m²</span></li>
+        <li class="v-fato" data-tilt><b>P–G1</b><span>cinco tamanhos, modelagem oversize</span></li>
+      </ul>
+    </section>
 
-      <p class="folha__pe" aria-hidden="true"><span>Vista o seu Ministério</span><span>lojaoversoul.com.br</span><span>2 / 5</span></p>
-    </div>
-
-    <div class="folha">
-      <p class="folha__topo" aria-hidden="true"><span class="logo">OverSoul</span><span>Vista o seu Ministério</span></p>
-
-      <section class="m-sec" id="dtf" aria-labelledby="dtf-t">
-        <div class="m-head">
-          <h2 class="m-h2" id="dtf-t" data-lines>Estampa em DTF</h2>
-          <p class="m-head__note dim">Como a sua camisa é feita.</p>
-        </div>
-        <div class="m-dtf">
-          <p class="m-dtf__txt">DTF quer dizer <i>Direct to Film</i>. A arte é impressa num filme especial e depois transferida para a camisa com calor e pressão, numa prensa térmica.</p>
-          <ul class="m-pontos">
-            <li>Cores vivas, degradês e detalhes finos, sem limite de cores na arte</li>
-            <li>Letras pequenas e traços finos bem definidos</li>
-            <li>Fica bem em camisa clara ou escura</li>
-            <li>Aguenta a lavagem com os cuidados certos: do avesso, em água fria e sem ferro em cima da estampa</li>
-          </ul>
-        </div>
-        <h3 class="m-h3 m-quem__t">Quem faz cada parte</h3>
-        <ol class="m-quem">
-          <li><span class="dim">A camisa</span><p>Vem de um fornecedor de malha parceiro.</p></li>
-          <li><span class="dim">A impressão</span><p>O DTF é impresso por outro fornecedor, especializado nisso.</p></li>
-          <li><span class="dim">A montagem</span><p>Aqui na OverSoul, prensamos a arte em cada camisa, uma por uma.</p></li>
-        </ol>
-      </section>
-
-      <section class="m-sec" id="camisa" aria-labelledby="camisa-t">
-        <div class="m-head">
-          <h2 class="m-h2" id="camisa-t" data-lines>A camisa</h2>
-          <p class="m-head__note dim">A base que usamos nas nossas coleções.</p>
-        </div>
-        <div class="m-camisa">
-          <div class="m-camisa__fotos">
-            <figure><img data-foto src="/img/grade/jesus-esta-voltando-preta-frente.webp" alt="Mockup da camisa Jesus está voltando preta, frente, com um detalhe no peito" width="720" height="900" loading="lazy" decoding="async" /><figcaption class="dim">Frente: um detalhe no peito</figcaption></figure>
-            <figure><img data-foto src="/img/grade/jesus-esta-voltando-preta-costas.webp" alt="Mockup da camisa Jesus está voltando preta, costas, com a arte inteira" width="720" height="900" loading="lazy" decoding="async" /><figcaption class="dim">Costas: a arte inteira</figcaption></figure>
-          </div>
-          <div class="m-camisa__info">
-            <dl class="m-dl">
-              <div><dt class="dim">Tecido</dt><dd>100% algodão, fio 30.1, 160 g/m²</dd></div>
-              <div><dt class="dim">Modelagem</dt><dd>Oversize americana</dd></div>
-              <div><dt class="dim">Gola</dt><dd>Alta canelada, 3 cm</dd></div>
-              <div><dt class="dim">Tamanhos</dt><dd>P, M, G, GG e G1</dd></div>
-              <div><dt class="dim">Estampa</dt><dd>DTF, na frente, nas costas ou nos dois lados</dd></div>
-            </dl>
-            <table class="m-medidas">
-              <caption class="dim">Medidas em centímetros, com a camisa esticada na mesa (podem variar 2 cm)</caption>
-              <thead><tr><th></th><th>P</th><th>M</th><th>G</th><th>GG</th><th>G1</th></tr></thead>
+    <section class="v-duvidas" id="duvidas" aria-labelledby="v-dt">
+      <h2 class="v-h2" id="v-dt" data-lines>Dúvidas rápidas</h2>
+      <div class="v-acc">
+        <details>
+          <summary>Que arquivo da arte devo mandar?<i aria-hidden="true"></i></summary>
+          <div class="v-acc__in"><p>PNG com fundo transparente ou vetor (PDF, SVG, AI ou EPS), em 300 dpi e com as fontes em curvas. Não tem a arte? A gente cria, com valor à parte.</p></div>
+        </details>
+        <details>
+          <summary>E se eu quiser mudar algo?<i aria-hidden="true"></i></summary>
+          <div class="v-acc__in"><p>Antes de produzir, vocês recebem o mockup e podem pedir duas correções sem custo.</p></div>
+        </details>
+        <details>
+          <summary>Como a camisa é feita?<i aria-hidden="true"></i></summary>
+          <div class="v-acc__in"><p>A arte é impressa em DTF, um filme especial, e prensada na camisa com calor. Camisa e filme vêm de fornecedores parceiros; a prensagem é feita aqui, uma por uma.</p></div>
+        </details>
+        <details>
+          <summary>Quais são as medidas?<i aria-hidden="true"></i></summary>
+          <div class="v-acc__in">
+            <table class="v-medidas">
+              <caption>Em centímetros, com a camisa esticada na mesa (podem variar 2 cm)</caption>
+              <thead><tr><th scope="col"></th><th scope="col">P</th><th scope="col">M</th><th scope="col">G</th><th scope="col">GG</th><th scope="col">G1</th></tr></thead>
               <tbody>
-                <tr><th>Largura</th><td>49</td><td>52</td><td>55</td><td>58</td><td>61</td></tr>
-                <tr><th>Comprimento</th><td>68</td><td>70</td><td>72</td><td>74</td><td>77</td></tr>
-                <tr><th>Mangas</th><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
+                <tr><th scope="row">Largura</th><td>49</td><td>52</td><td>55</td><td>58</td><td>61</td></tr>
+                <tr><th scope="row">Comprimento</th><td>68</td><td>70</td><td>72</td><td>74</td><td>77</td></tr>
+                <tr><th scope="row">Mangas</th><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
               </tbody>
             </table>
           </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="v-orc" id="orcamento" aria-labelledby="v-ot">
+      <div class="v-orc__head">
+        <h2 class="v-h2" id="v-ot" data-lines>Peça seu orçamento</h2>
+        <p class="v-sub" data-lines>Responda o que souber. O resto a gente conversa no WhatsApp.</p>
+        <div class="v-msg" aria-hidden="true">
+          <p class="v-msg__k">A mensagem que vai para o WhatsApp</p>
+          <p class="v-msg__b"></p>
         </div>
-      </section>
-
-      <p class="folha__pe" aria-hidden="true"><span>Vista o seu Ministério</span><span>lojaoversoul.com.br</span><span>3 / 5</span></p>
-    </div>
-
-    <div class="folha">
-      <p class="folha__topo" aria-hidden="true"><span class="logo">OverSoul</span><span>Vista o seu Ministério</span></p>
-
-      <section class="m-sec" id="camisas" aria-labelledby="ex-t">
-        <div class="m-head">
-          <h2 class="m-h2" id="ex-t" data-lines>Algumas das nossas camisas</h2>
-          <p class="m-head__note dim">Mockups das coleções da OverSoul, todas com estampa em DTF.</p>
-        </div>
-        <ul class="m-ex">
-          <li><img data-foto src="/img/grade/cristo-em-mim-azul-costas.webp" alt="Mockup da camisa Cristo em mim azul, costas" width="720" height="900" loading="lazy" decoding="async" /><span>Cristo em mim</span></li>
-          <li><img data-foto src="/img/grade/venceu-a-morte-preta-costas.webp" alt="Mockup da camisa Venceu a Morte preta, costas" width="720" height="900" loading="lazy" decoding="async" /><span>Venceu a Morte</span></li>
-          <li><img data-foto src="/img/grade/viver-e-cristo-verde-costas.webp" alt="Mockup da camisa Viver é Cristo verde, costas" width="720" height="900" loading="lazy" decoding="async" /><span>Viver é Cristo</span></li>
-          <li><img data-foto src="/img/grade/evangelho-branca-costas.webp" alt="Mockup da camisa Evangelho branca, costas" width="720" height="900" loading="lazy" decoding="async" /><span>Evangelho</span></li>
-          <li><img data-foto src="/img/grade/jesus-vive-preta-costas.webp" alt="Mockup da camisa Jesus Vive preta, costas" width="720" height="900" loading="lazy" decoding="async" /><span>Jesus Vive</span></li>
-          <li><img data-foto src="/img/grade/is-the-same-branca-costas.webp" alt="Mockup da camisa Is The Same branca, costas" width="720" height="900" loading="lazy" decoding="async" /><span>Is The Same</span></li>
-          <li><img data-foto src="/img/grade/frutos-do-espirito-preta-costas.webp" alt="Mockup da camisa Frutos do Espírito preta, costas" width="720" height="900" loading="lazy" decoding="async" /><span>Frutos do Espírito</span></li>
-          <li><img data-foto src="/img/grade/jesus-cristo-verde-costas.webp" alt="Mockup da camisa Jesus Cristo verde, costas" width="720" height="900" loading="lazy" decoding="async" /><span>Jesus Cristo</span></li>
-          <li><img data-foto src="/img/grade/faith-branca-costas.webp" alt="Mockup da camisa Faith branca, costas" width="720" height="900" loading="lazy" decoding="async" /><span>Faith</span></li>
-          <li><img data-foto src="/img/grade/is-the-same-preta-costas.webp" alt="Mockup da camisa Is The Same preta, costas" width="720" height="900" loading="lazy" decoding="async" /><span>Is The Same</span></li>
-          <li><img data-foto src="/img/grade/jesus-cristo-branca-costas.webp" alt="Mockup da camisa Jesus Cristo branca, costas" width="720" height="900" loading="lazy" decoding="async" /><span>Jesus Cristo</span></li>
-          <li><img data-foto src="/img/grade/jesus-esta-voltando-preta-costas.webp" alt="Mockup da camisa Jesus está voltando preta, costas" width="720" height="900" loading="lazy" decoding="async" /><span>Jesus está voltando</span></li>
-        </ul>
-      </section>
-
-      <p class="folha__pe" aria-hidden="true"><span>Vista o seu Ministério</span><span>lojaoversoul.com.br</span><span>4 / 5</span></p>
-    </div>
-
-    <div class="folha">
-      <p class="folha__topo" aria-hidden="true"><span class="logo">OverSoul</span><span>Vista o seu Ministério</span></p>
-
-      <section class="m-sec" id="orcamento" aria-labelledby="orc-t">
-        <div class="m-head">
-          <h2 class="m-h2" id="orc-t" data-lines>Para o seu orçamento</h2>
-          <p class="m-head__note dim">O que precisamos saber para fazer as suas camisas.</p>
-        </div>
-        <form class="m-form" novalidate>
-          <div class="m-form__intro">
-            <p class="m-tela">Preencham e enviem pelo WhatsApp: a mensagem já abre pronta. O arquivo da arte, o logo e as referências vocês mandam na mesma conversa.</p>
-            <p class="m-papel">Preencham e mandem uma foto desta página no nosso WhatsApp, <a href="https://wa.me/5521998959167">+55 21 99895-9167</a>. Se preferirem, preencham online em <a href="https://lojaoversoul.com.br/vista-o-seu-ministerio/#orcamento">lojaoversoul.com.br/vista-o-seu-ministerio</a>.</p>
+      </div>
+      <form class="v-form" novalidate>
+        <fieldset class="v-q">
+          <legend>Quantas camisas, mais ou menos?</legend>
+          <div class="v-chips">
+            <label class="v-chip"><input type="radio" name="qtd" value="até 20 camisas" /><span>Até 20</span></label>
+            <label class="v-chip"><input type="radio" name="qtd" value="de 20 a 50 camisas" /><span>20 a 50</span></label>
+            <label class="v-chip"><input type="radio" name="qtd" value="de 50 a 100 camisas" /><span>50 a 100</span></label>
+            <label class="v-chip"><input type="radio" name="qtd" value="mais de 100 camisas" /><span>Mais de 100</span></label>
           </div>
-          <div class="m-form__campos">
-            <label class="m-campo"><span class="dim">Seu nome</span><input name="nome" type="text" autocomplete="name" /></label>
-            <label class="m-campo"><span class="dim">Igreja, ministério, evento ou empresa</span><input name="grupo" type="text" autocomplete="organization" /></label>
-            <div class="m-campos2">
-              <label class="m-campo"><span class="dim">Cidade</span><input name="cidade" type="text" autocomplete="address-level2" /></label>
-              <label class="m-campo"><span class="dim">Para quando (data ou evento)</span><input name="quando" type="text" /></label>
-            </div>
-            <fieldset class="m-campo m-escolha">
-              <legend class="dim">A arte</legend>
-              <div class="m-opts">
-                <label class="m-opt"><input type="radio" name="arte" value="Já temos a arte pronta" /><span>Já temos a arte pronta</span></label>
-                <label class="m-opt"><input type="radio" name="arte" value="Queremos que a OverSoul crie a arte" /><span>Queremos que a OverSoul crie</span></label>
-              </div>
-            </fieldset>
-            <div class="m-campos2">
-              <fieldset class="m-campo m-escolha">
-                <legend class="dim">Onde vai a estampa</legend>
-                <div class="m-opts">
-                  <label class="m-opt"><input type="checkbox" name="estampa" value="frente" /><span>Frente</span></label>
-                  <label class="m-opt"><input type="checkbox" name="estampa" value="costas" /><span>Costas</span></label>
-                </div>
-              </fieldset>
-              <label class="m-campo"><span class="dim">Cor da camisa</span><input name="cor" type="text" /></label>
-            </div>
-            <fieldset class="m-campo m-tams">
-              <legend class="dim">Quantas camisas, por tamanho</legend>
-              <div class="m-tams__g">
-                <label><span>P</span><input name="P" type="number" inputmode="numeric" min="0" step="1" data-tam="P" /></label>
-                <label><span>M</span><input name="M" type="number" inputmode="numeric" min="0" step="1" data-tam="M" /></label>
-                <label><span>G</span><input name="G" type="number" inputmode="numeric" min="0" step="1" data-tam="G" /></label>
-                <label><span>GG</span><input name="GG" type="number" inputmode="numeric" min="0" step="1" data-tam="GG" /></label>
-                <label><span>G1</span><input name="G1" type="number" inputmode="numeric" min="0" step="1" data-tam="G1" /></label>
-                <p class="m-tams__total"><span>Total</span><output class="m-total" aria-live="polite"></output></p>
-              </div>
-            </fieldset>
-            <label class="m-campo"><span class="dim">A ideia, o versículo ou o que mais quiserem contar</span><textarea name="obs" rows="3"></textarea></label>
-            <div class="m-form__go">
-              <button class="btn" type="submit"><span class="pill__t" data-t="Enviar pelo WhatsApp">Enviar pelo WhatsApp</span></button>
-              <p class="m-form__warn" aria-live="polite"></p>
-            </div>
+        </fieldset>
+        <fieldset class="v-q">
+          <legend>Vocês já têm a arte?</legend>
+          <div class="v-chips">
+            <label class="v-chip"><input type="radio" name="arte" value="já temos a arte" /><span>Sim, já temos</span></label>
+            <label class="v-chip"><input type="radio" name="arte" value="queremos que a OverSoul crie a arte" /><span>Queremos que criem</span></label>
           </div>
-        </form>
-      </section>
+        </fieldset>
+        <div class="v-q v-q--2">
+          <label class="v-in"><span>Seu nome</span><input type="text" name="nome" autocomplete="name" /></label>
+          <label class="v-in"><span>Igreja, ministério ou evento</span><input type="text" name="grupo" autocomplete="organization" /></label>
+        </div>
+        <button class="btn v-form__go" type="submit"><span class="pill__t" data-t="Continuar no WhatsApp">Continuar no WhatsApp</span></button>
+        <p class="v-form__alt">Prefere só conversar? <a class="ul is-line" href="https://wa.me/5521998959167" target="_blank" rel="noopener">Abrir o WhatsApp</a></p>
+      </form>
+    </section>
 
-      <section class="m-sec m-fim" id="contato" aria-labelledby="fim-t">
-        <p class="m-fim__say" id="fim-t" data-lines>Vamos vestir<br />o seu ministério?</p>
-        <dl class="m-dl m-fim__dl">
-          <div><dt class="dim">WhatsApp</dt><dd><a class="ul" href="https://wa.me/5521998959167" target="_blank" rel="noopener">+55 21 99895-9167</a></dd></div>
-          <div><dt class="dim">Site</dt><dd><a class="ul" href="https://lojaoversoul.com.br/" data-troca>lojaoversoul.com.br</a></dd></div>
-          <div><dt class="dim">Origem</dt><dd>Feita no Rio de Janeiro</dd></div>
-        </dl>
-      </section>
-
-      <p class="folha__pe" aria-hidden="true"><span>Vista o seu Ministério</span><span>lojaoversoul.com.br</span><span>5 / 5</span></p>
-    </div>
+    <section class="v-fim" id="contato" aria-labelledby="v-ft">
+      <h2 class="v-fim__t" id="v-ft" data-lines>Vamos vestir<br />o seu ministério?</h2>
+      <div class="v-fim__go">
+        <a class="btn" href="https://wa.me/5521998959167" target="_blank" rel="noopener"><span class="pill__t" data-t="Falar no WhatsApp">Falar no WhatsApp</span></a>
+        <a class="ul is-line" href="/vista-o-seu-ministerio/oversoul-vista-o-seu-ministerio.pdf" download>Baixar a carta em PDF</a>
+      </div>
+    </section>
   </main>
 
-  <footer class="mfoot">
-    <p class="dim">OverSoul © 2026 · Mais que uma roupa, uma mensagem.</p>
-    <p class="mfoot__r"><a class="ul" href="/vista-o-seu-ministerio/oversoul-vista-o-seu-ministerio.pdf" download>Baixar esta carta em PDF</a><a class="ul" href="/" data-troca>Ir para a loja</a></p>
+  <footer class="vfoot">
+    <p>OverSoul © 2026 · Mais que uma roupa, uma mensagem. Feita no Rio de Janeiro.</p>
+    <p><a class="ul" href="/" data-troca>Ir para a loja</a></p>
   </footer>
 </body>
 </html>

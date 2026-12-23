@@ -2,7 +2,8 @@
 
 Loja da OverSoul: capa com duas fotos lado a lado, catálogo com compra rápida, uma página por camisa, sacola que
 fecha o pedido pelo WhatsApp e troca de página em quadrados. Feita com Vite, HTML, CSS e JavaScript puros, GSAP
-e Lenis. A estrutura veio do modelo "argila"; as cores, as fotos e os textos são os da OverSoul (`../loja`).
+e Lenis (e three.js no 3D do Vista o seu Ministério). A estrutura veio do modelo "argila"; as cores, as fotos e os
+textos são os da OverSoul (`../loja`).
 
 No ar: https://lojaoversoul.com.br (site `lojaoversoul.com.br` na Hostinger)
 
@@ -68,22 +69,23 @@ mouse) e a página da camisa ganha duas fotos a mais no começo (Modelo, costas;
 enquadradas em 4:5 pelo centro; se uma pessoa ficar cortada, acerte o centro do corte em `CENTRO` no `imagens.py`.
 Funcionam melhor quadradas ou verticais, com 1350 px de altura ou mais.
 
-### Vista o seu Ministério (carta de apresentação)
+### Vista o seu Ministério
 
-Página própria em `lojaoversoul.com.br/vista-o-seu-ministerio/`, para igrejas, ministérios, eventos e empresas: a
-carta, como funciona, a arte, o DTF, a camisa, exemplos e um formulário de orçamento que abre o WhatsApp com a
-mensagem pronta. Os textos ficam em `vista-o-seu-ministerio/index.html`, o visual em `src/sections/ministerio.css` e o
-formulário em `src/ministerio.js`.
+Página própria em `lojaoversoul.com.br/vista-o-seu-ministerio/`, para igrejas, ministérios, eventos e empresas. É
+curta de propósito: as camisas num anel 3D que gira (dá para arrastar), como funciona em quatro passos com uma camisa
+que vira com o scroll, quatro números da camisa, as dúvidas e um orçamento de poucos toques que abre o WhatsApp com a
+mensagem pronta. Os textos ficam em `vista-o-seu-ministerio/index.html`, o visual em `src/sections/ministerio.css`, o
+formulário e as animações em `src/ministerio.js`, e o 3D em `src/motion/vitrine3d.js` (three.js). O 3D usa as fotos de
+`public/img/grade/` como estão: o fundo bege só fica transparente na hora de desenhar. Sem WebGL, a página mostra as
+fotos paradas; com movimento reduzido, um quadro parado do anel.
 
-A mesma página vira o PDF A4 de cinco folhas (o `@media print` do CSS), que fica em
-`public/vista-o-seu-ministerio/oversoul-vista-o-seu-ministerio.pdf`. Depois de mudar um texto, gere o PDF de novo:
+O PDF A4 de cinco folhas (`public/vista-o-seu-ministerio/oversoul-vista-o-seu-ministerio.pdf`) é a carta completa, com
+os textos longos. Ele sai de outra página, `vista-o-seu-ministerio/carta.html` (visual em `src/sections/carta.css`,
+com o `@media print`), que não entra no site: só o servidor de desenvolvimento a mostra. Depois de mudar um texto da
+carta, gere o PDF de novo com o `npm run dev` rodando:
 
 ```bash
-npm run build
-```
-
-```bash
-npx vite preview --port 4173
+npm run dev
 ```
 
 e, em outro terminal (precisa do Playwright: `npm i -D playwright`):
@@ -92,8 +94,8 @@ e, em outro terminal (precisa do Playwright: `npm i -D playwright`):
 node scripts/carta-pdf.mjs
 ```
 
-O script avisa se alguma folha passou do tamanho da página; ele grava o PDF em `public/` e em `dist/`. A imagem que
-aparece quando o link é mandado no WhatsApp é `public/img/ministerio/og.jpg` (`OG` no `scripts/imagens.py`).
+O script avisa se alguma folha passou do tamanho da página; ele grava o PDF em `public/` (e em `dist/`, se existir). A
+imagem que aparece quando o link é mandado no WhatsApp é `public/img/ministerio/og.jpg` (`OG` no `scripts/imagens.py`).
 
 ### Camisa nova
 

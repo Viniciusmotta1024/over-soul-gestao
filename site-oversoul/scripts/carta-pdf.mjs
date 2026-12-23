@@ -1,9 +1,10 @@
-// Gera o PDF da carta do Vista o seu Ministério a partir da própria página, impressa em A4 (ministerio.css, no
-// @media print: cinco .folha de 210 × 297 mm). Grava em public/vista-o-seu-ministerio/ (vai para o site no próximo
-// build) e, se já existir, também em dist/ (para publicar sem build de novo).
+// Gera o PDF da carta do Vista o seu Ministério a partir de vista-o-seu-ministerio/carta.html, impressa em A4
+// (carta.css, no @media print: cinco .folha de 210 × 297 mm). A carta não entra no build do site (é só a fonte do
+// PDF), então o script lê do servidor de desenvolvimento. Grava em public/vista-o-seu-ministerio/ (vai para o site no
+// próximo build) e, se já existir, também em dist/ (para publicar sem build de novo).
 //
-// Uso, da raiz do site, com o site servido (npm run build && npx vite preview --port 4173):
-//   node scripts/carta-pdf.mjs [http://localhost:4173]
+// Uso, da raiz do site, com o npm run dev rodando:
+//   node scripts/carta-pdf.mjs [http://localhost:5173]
 // Precisa do Playwright com o Chromium (npm i -D playwright; ou NODE_PATH="$(npm root -g)" com ele instalado global).
 import { createRequire } from 'node:module';
 import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
@@ -11,7 +12,7 @@ import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
-const BASE = process.argv[2] || 'http://localhost:4173';
+const BASE = process.argv[2] || 'http://localhost:5173';
 const NOME = 'oversoul-vista-o-seu-ministerio.pdf';
 const OUT = `public/vista-o-seu-ministerio/${NOME}`;
 
@@ -19,7 +20,7 @@ const browser = await chromium.launch();
 // a largura da folha A4 (210 mm a 96 dpi), a mesma em que o Chromium monta o PDF
 const page = await browser.newPage({ reducedMotion: 'reduce', viewport: { width: 794, height: 1123 } });
 await page.emulateMedia({ media: 'print', reducedMotion: 'reduce' });
-await page.goto(`${BASE}/vista-o-seu-ministerio/`, { waitUntil: 'networkidle' });
+await page.goto(`${BASE}/vista-o-seu-ministerio/carta.html`, { waitUntil: 'networkidle' });
 await page.evaluate(async () => {
   await document.fonts.ready;
   const imgs = [...document.images];
@@ -54,7 +55,7 @@ const folhas = await page.evaluate(() => {
 console.table(folhas);
 if (folhas.some((f) => !f.cabe)) {
   await browser.close();
-  console.error('Alguma folha passou do limite: ajuste o @media print em src/sections/ministerio.css.');
+  console.error('Alguma folha passou do limite: ajuste o @media print em src/sections/carta.css.');
   process.exit(1);
 }
 
